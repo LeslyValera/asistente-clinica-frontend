@@ -1,0 +1,49 @@
+import React from 'react';
+import { User, Shield, CreditCard, Stethoscope, Sun, Moon, Clock, UserPlus } from 'lucide-react';
+
+export default function CardCita({ cita, onAsignarClick }) {
+  const nombreCompleto = `${cita.nombres || ""} ${cita.apellidos || ""}`.trim() || "Sin nombre";
+  const pref = (cita.preferencia_horaria || "").toLowerCase();
+  const esManana = pref.includes("ma");
+  const esSoat = cita.tipo_paciente === "Seguro SOAT";
+
+  return (
+    <article className="cita-card">
+      <div className="cita-card__header" style={esSoat ? { background: "var(--success-float)" } : {}}>
+        <span className="cita-card__type-badge">
+          {esSoat ? <Shield size={14} /> : <User size={14} />}
+          {cita.tipo_paciente || "Particular"}
+        </span>
+        <span className="cita-card__status">{cita.estado_cita || ""}</span>
+      </div>
+      <div className="cita-card__body">
+        <div className="cita-card__patient">
+          <p className="cita-card__patient-name">{nombreCompleto}</p>
+          <p className="cita-card__patient-dni">
+            <CreditCard size={14} /> DNI: {cita.dni_paciente || "—"}
+          </p>
+        </div>
+        <div className="cita-card__details">
+          <div className="detail-item">
+            <span className="detail-label"><Stethoscope size={14} /> Especialidad</span>
+            <span className="detail-value">{cita.nombre_especialidad || "—"}</span>
+          </div>
+          <div className="detail-item">
+            <span className="detail-label">{esManana ? <Sun size={14} /> : <Moon size={14} />} Preferencia</span>
+            <span className="detail-value">
+              <span className={`pref-chip ${esManana ? 'pref-chip--manana' : 'pref-chip--tarde'}`}>
+                {cita.preferencia_horaria || "—"}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="cita-card__footer">
+        <span className="cita-card__date"><Clock size={14} /> Pendiente asignación</span>
+        <button className="btn btn--primary btn--sm btn-asignar" onClick={() => onAsignarClick(cita)}>
+          <UserPlus size={14} /> Asignar Médico
+        </button>
+      </div>
+    </article>
+  );
+}
