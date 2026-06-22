@@ -332,7 +332,6 @@ input, select, textarea { font-family: var(--font); }
 
 .main-content {
   flex: 1;
-  padding: 28px 32px;
   padding: 20px 16px;
   display: flex;
   flex-direction: column;
@@ -1038,6 +1037,7 @@ textarea.form-input {
 }
 
 .sidebar-overlay {
+  display: none;   /* Por defecto invisible en desktop: el sidebar ya está siempre visible */
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.45);
@@ -1088,6 +1088,12 @@ textarea.form-input {
 
   .sidebar.open {
     transform: translateX(0);
+  }
+
+  /* El overlay solo tiene sentido en mobile, cuando el sidebar
+     se superpone al contenido en vez de empujarlo con margin-left */
+  .sidebar-overlay {
+    display: block;
   }
 
   .main-wrapper {
@@ -1309,4 +1315,268 @@ textarea.form-input {
   color: rgba(73,72,72,0.4);
   font-style: italic;
   font-size: 0.78rem;
+}
+
+.app-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100vh;
+  color: var(--primary-action);
+  font-size: 0.9rem;
+}
+
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--primary-action) 150%);
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow-modal);
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 36px;
+}
+
+.login-card__brand {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-card__brand-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--primary-action);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.login-card__brand h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.login-card__brand p {
+  font-size: 0.78rem;
+  color: rgba(73,72,72,0.55);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-form__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(231,76,60,0.1);
+  color: #e74c3c;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.login-form__submit {
+  width: 100%;
+  justify-content: center;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.login-card__footer {
+  text-align: center;
+  font-size: 0.72rem;
+  color: rgba(73,72,72,0.45);
+  margin-top: 24px;
+}
+
+.btn-logout {
+  background: transparent;
+  border: none;
+  color: rgba(73,72,72,0.4);
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  display: flex;
+  align-items: center;
+}
+
+.btn-logout:hover {
+  background: rgba(231,76,60,0.1);
+  color: #e74c3c;
+}
+
+.modal--small {
+  max-width: 420px;
+}
+
+.modal__header-icon--danger {
+  background: #e74c3c;
+}
+
+.confirm-dialog__warning {
+  font-size: 0.72rem;
+  color: rgba(73,72,72,0.5);
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-btn--edit {
+  background: rgba(3,140,157,0.1);
+  color: var(--primary-action);
+}
+.action-btn--edit:hover {
+  background: var(--primary-action);
+  color: var(--white);
+}
+
+.action-btn--delete {
+  background: rgba(231,76,60,0.1);
+  color: #e74c3c;
+}
+.action-btn--delete:hover {
+  background: #e74c3c;
+  color: var(--white);
+}
+
+.pago-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+
+.pago-badge--si {
+  background: rgba(76,195,112,0.12);
+  color: rgb(45,150,80);
+}
+
+.pago-badge--no {
+  background: rgba(243,156,18,0.12);
+  color: #d68910;
+}
+
+.btn--icon-only {
+  padding: 6px 8px;
+}
+
+
+.payment-channel-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.channel-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: var(--border-radius-sm);
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  text-align: center;
+}
+
+.channel-option svg {
+  color: rgba(73,72,72,0.45);
+  margin-bottom: 4px;
+}
+
+.channel-option span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.channel-option small {
+  font-size: 0.66rem;
+  color: rgba(73,72,72,0.5);
+  line-height: 1.3;
+}
+
+.channel-option--active {
+  border-color: var(--primary-action);
+  background: var(--primary-action-light);
+}
+
+.channel-option--active svg {
+  color: var(--primary-action);
+}
+
+.channel-option--active span {
+  color: var(--primary-action);
+}
+
+.info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+
+.info-banner--warning {
+  background: rgba(243,156,18,0.1);
+  color: #92660b;
+  border: 1px solid rgba(243,156,18,0.25);
+}
+
+.info-banner--success {
+  background: rgba(76,195,112,0.1);
+  color: rgb(35,120,65);
+  border: 1px solid rgba(76,195,112,0.25);
+}
+
+.info-banner--success svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--success-float);
+}
+.pago-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+ 
+.pago-badge--si {
+  background: rgba(76,195,112,0.12);
+  color: rgb(45,150,80);
+}
+ 
+.pago-badge--no {
+  background: rgba(243,156,18,0.12);
+  color: #d68910;
 }

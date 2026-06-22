@@ -1,7 +1,16 @@
 import React from 'react';
-import { Activity, CalendarCheck, ShieldCheck, CalendarClock, BadgeCheck, Archive, RefreshCw, Headphones } from 'lucide-react';
+import {
+  Activity, CalendarCheck, ShieldCheck, CalendarClock,
+  BadgeCheck, Archive, RefreshCw, Headphones, CreditCard, FileCheck2,
+} from 'lucide-react';
 
 export default function Sidebar({ currentSection, onNavigate, badges, onRefreshAll, userRole, isOpen }) {
+  const rol = (userRole || '').toUpperCase();
+
+  const esSecretaria     = rol === 'SECRETARIA' || rol === 'DEVELOPER';
+  const esAdministracion = rol === 'ADMINISTRACION' || rol === 'DEVELOPER';
+  const esDueno          = rol === 'DUENO' || rol === 'DEVELOPER';
+
   return (
     <aside className={`sidebar ${isOpen ? 'open' : ''}`} id="sidebar">
       <div className="sidebar__brand">
@@ -15,7 +24,7 @@ export default function Sidebar({ currentSection, onNavigate, badges, onRefreshA
       <nav className="sidebar__nav">
         <span className="nav-label">Módulos</span>
 
-        {(userRole === 'secretaria' || userRole === 'admin' || userRole === 'desarrollador') && (
+        {esSecretaria && (
           <button className={`nav-item ${currentSection === 'particulares' ? 'active' : ''}`} onClick={() => onNavigate('particulares')}>
             <span className="nav-item__icon"><CalendarCheck size={18} /></span>
             <span className="nav-item__text">Pendiente Coord.</span>
@@ -23,15 +32,23 @@ export default function Sidebar({ currentSection, onNavigate, badges, onRefreshA
           </button>
         )}
 
-        {(userRole === 'secretaria' || userRole === 'admin' || userRole === 'desarrollador') && (
+        {esSecretaria && (
           <button className={`nav-item ${currentSection === 'soat' ? 'active' : ''}`} onClick={() => onNavigate('soat')}>
             <span className="nav-item__icon"><ShieldCheck size={18} /></span>
-            <span className="nav-item__text">Trámites Seguro</span>
+            <span className="nav-item__text">Seguro: Coordinar</span>
             {badges.soat > 0 && <span className="nav-item__badge">{badges.soat}</span>}
           </button>
         )}
 
-        {(userRole === 'secretaria' || userRole === 'admin' || userRole === 'desarrollador') && (
+        {esSecretaria && (
+          <button className={`nav-item ${currentSection === 'pendiente_pago' ? 'active' : ''}`} onClick={() => onNavigate('pendiente_pago')}>
+            <span className="nav-item__icon"><CreditCard size={18} /></span>
+            <span className="nav-item__text">Pendiente Pago</span>
+            {badges.pendiente_pago > 0 && <span className="nav-item__badge">{badges.pendiente_pago}</span>}
+          </button>
+        )}
+
+        {esSecretaria && (
           <button className={`nav-item ${currentSection === 'coordinadas' ? 'active' : ''}`} onClick={() => onNavigate('coordinadas')}>
             <span className="nav-item__icon"><CalendarClock size={18} /></span>
             <span className="nav-item__text">Citas Coordinadas</span>
@@ -39,11 +56,19 @@ export default function Sidebar({ currentSection, onNavigate, badges, onRefreshA
           </button>
         )}
 
-        {(userRole === 'secretaria' || userRole === 'admin' || userRole === 'desarrollador') && (
+        {esSecretaria && (
           <button className={`nav-item ${currentSection === 'confirmadas' ? 'active' : ''}`} onClick={() => onNavigate('confirmadas')}>
             <span className="nav-item__icon"><BadgeCheck size={18} /></span>
             <span className="nav-item__text">Confirmadas / Caja</span>
             {badges.confirmadas > 0 && <span className="nav-item__badge">{badges.confirmadas}</span>}
+          </button>
+        )}
+
+        {esAdministracion && (
+          <button className={`nav-item ${currentSection === 'aprobacion_cartas' ? 'active' : ''}`} onClick={() => onNavigate('aprobacion_cartas')}>
+            <span className="nav-item__icon"><FileCheck2 size={18} /></span>
+            <span className="nav-item__text">Aprobar Cartas</span>
+            {badges.aprobacion_cartas > 0 && <span className="nav-item__badge">{badges.aprobacion_cartas}</span>}
           </button>
         )}
 
@@ -52,7 +77,7 @@ export default function Sidebar({ currentSection, onNavigate, badges, onRefreshA
           <span className="nav-item__text">Historial</span>
         </button>
 
-        {(userRole === 'dueno' || userRole === 'admin' || userRole === 'desarrollador') && (
+        {esDueno && (
           <button className={`nav-item ${currentSection === 'reportes' ? 'active' : ''}`} onClick={() => onNavigate('reportes')}>
             <span className="nav-item__icon"><Activity size={18} /></span>
             <span className="nav-item__text">Métricas Gerenciales</span>
@@ -71,7 +96,7 @@ export default function Sidebar({ currentSection, onNavigate, badges, onRefreshA
         <button className="btn-support" onClick={() => alert("Soporte Técnico: Contacte a soporte@clinicasantaana.pe · interno 201.")}>
           <Headphones size={16} /><span>Soporte Técnico</span>
         </button>
-        <p className="sidebar__version">v3.0.0 · AI Voice Agent</p>
+        <p className="sidebar__version">v3.3.0 · AI Voice Agent</p>
       </div>
     </aside>
   );

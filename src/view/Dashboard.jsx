@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, RefreshCw, CalendarX2 } from 'lucide-react';
+import { Search, RefreshCw, CalendarX2, UserX, CheckCircle, Wallet } from 'lucide-react';
 import { API } from '../js/api';
 import { CONFIG } from '../js/config';
 import CardCita from '../components/CardCita';
@@ -11,17 +11,19 @@ export default function Dashboard({ section, onUpdateBadges }) {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeModalCita, setActiveModalCita] = useState(null);
-  const [activeModalSoat, setActiveModalSoat] = useState(null);
+  const [activeModalCarta, setActiveModalCarta] = useState(null);
 
   const fetchCitas = async () => {
     setLoading(true);
     try {
       const estadoMap = {
-        particulares: CONFIG.ESTADOS.PENDIENTE_COORDINACION,
-        soat:         CONFIG.ESTADOS.PENDIENTE_CARTA,
-        coordinadas:  CONFIG.ESTADOS.CITA_COORDINADA,
-        confirmadas:  CONFIG.ESTADOS.CONFIRMADA,
-        historial:    CONFIG.ESTADOS.CONFIRMADA,
+        particulares:       CONFIG.ESTADOS.PENDIENTE_COORDINACION,
+        soat:                CONFIG.ESTADOS.PENDIENTE_CARTA,
+        aprobacion_cartas:   CONFIG.ESTADOS.PENDIENTE_APROBACION_CARTA,
+        pendiente_pago:      CONFIG.ESTADOS.PENDIENTE_PAGO,
+        coordinadas:         CONFIG.ESTADOS.CITA_COORDINADA,
+        confirmadas:         CONFIG.ESTADOS.CONFIRMADA,
+        historial:           CONFIG.ESTADOS.CONFIRMADA,
       };
       const estadoTarget = estadoMap[section] ?? CONFIG.ESTADOS.PENDIENTE_COORDINACION;
 
@@ -36,24 +38,46 @@ export default function Dashboard({ section, onUpdateBadges }) {
   };
 
   useEffect(() => {
-    setCitas([]);  
+    setCitas([]);
     fetchCitas();
   }, [section]);
 
-  const handleConfirmAsignacion = async (id, payload) => {
-    await API.patchCita(id, payload);
+  const handleCoordinar = async (id, payload) => {
+    await API.coordinarCita(id, payload);
     fetchCitas();
   };
 
-  const handleConfirmSOAT = async (id, payload) => {
-    await API.patchCita(id, payload);
+  const handleAprobarCarta = async (id, numeroAutorizacion) => {
+    await API.aprobarCartaSeguro(id, numeroAutorizacion);
     fetchCitas();
   };
 
-  const handleConfirmAsistencia = async (id, name) => {
+  const handleMarcarAtendido = async (id, name) => {
     try {
-      await API.patchCita(id, {});
-      alert(`Asistencia confirmada para ${name}. Pasado a Caja.`);
+      await API.marcarAtendido(id);
+      alert(`${name} marcado como atendido.`);
+      fetchCitas();
+    } catch (e) {
+      alert(e.message);
+    }
+  };
+
+  const handleMarcarNoAsistio = async (id, name) => {
+    if (!window.confirm(`¿Confirmas que ${name} no asistió a su cita?`)) return;
+    try {
+      await API.marcarNoAsistio(id);
+      alert(`Se notificó a ${name} sobre la inasistencia y reagendamiento.`);
+      fetchCitas();
+    } catch (e) {
+      alert(e.message);
+    }
+  };
+
+  const handleConfirmarPagoPresencial = async (id, name) => {
+    if (!window.confirm(`¿Confirmas que ${name} pagó en Caja?`)) return;
+    try {
+      await API.confirmarPagoPresencial(id);
+      alert(`Pago presencial confirmado para ${name}.`);
       fetchCitas();
     } catch (e) {
       alert(e.message);
@@ -68,11 +92,21 @@ export default function Dashboard({ section, onUpdateBadges }) {
     return dni.includes(q) || nombre.includes(q);
   });
 
+  const titulosPorSeccion = {
+    particulares:      'Solicitudes Particulares — Pendientes de Coordinación',
+    soat:               'Pacientes con Seguro — Pendientes de Coordinación (Secretaria)',
+    aprobacion_cartas:  'Cartas de Garantía — Pendientes de Aprobación (Administración)',
+    pendiente_pago:     'Citas Esperando Pago Digital del Paciente',
+    coordinadas:        'Citas Coordinadas y Listas para Atención',
+    confirmadas:        'Pacientes Atendidos',
+    historial:          'Historial Clínico de Citas',
+  };
+
   return (
     <div className="dashboard-module">
       <div className="section-header">
         <div>
-          <h2 className="section-title">Gestión Multidisciplinaria de Especialidades</h2>
+          <h2 className="section-title">{titulosPorSeccion[section] || 'Gestión de Citas'}</h2>
           <p className="section-subtitle">
             Sincronizado en tiempo real con la Base de Datos Relacional de la clínica.
           </p>
@@ -120,13 +154,8 @@ export default function Dashboard({ section, onUpdateBadges }) {
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th>DNI</th>
-                    <th>Paciente</th>
-                    <th>Especialidad</th>
-                    <th>Tipo</th>
-                    <th>Preferencia</th>
-                    <th>Médico</th>
-                    <th>Acción</th>
+                    <th>DNI</th><th>Paciente</th><th>Especialidad</th>
+                    <th>Tipo</th><th>Aseguradora</th><th>N° Póliza</th><th>Acción</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -136,17 +165,71 @@ export default function Dashboard({ section, onUpdateBadges }) {
                       <td><strong>{c.nombres} {c.apellidos}</strong></td>
                       <td>{c.nombre_especialidad}</td>
                       <td>{c.tipo_paciente}</td>
+                      <td>{c.compania_seguro || <span className="text-muted">—</span>}</td>
+                      <td>{c.numero_poliza || <span className="text-muted">—</span>}</td>
                       <td>
-                        <span className={`pref-chip ${(c.preferencia_horaria || '').toLowerCase().includes('ma') ? 'pref-chip--manana' : 'pref-chip--tarde'}`}>
-                          {c.preferencia_horaria}
-                        </span>
-                      </td>
-                      <td>{c.medico_nombre || <span className="text-muted">Sin asignar</span>}</td>
-                      <td>
-                        <button className="action-btn action-btn--soat" onClick={() => setActiveModalSoat(c)}>
-                          Aprobar Seguro
+                        <button className="action-btn" onClick={() => setActiveModalCita(c)}>
+                          Coordinar Médico
                         </button>
                       </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {section === 'aprobacion_cartas' && (
+            <div className="table-wrapper">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>DNI</th><th>Paciente</th><th>Especialidad</th>
+                    <th>Médico</th><th>Fecha</th><th>Aseguradora</th><th>N° Póliza</th><th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredCitas.map(c => (
+                    <tr key={c.id}>
+                      <td>{c.dni_paciente}</td>
+                      <td><strong>{c.nombres} {c.apellidos}</strong></td>
+                      <td>{c.nombre_especialidad}</td>
+                      <td>{c.medico_nombre}</td>
+                      <td>{c.fecha_cita ?? '—'} {c.hora_inicio_cita ?? ''}</td>
+                      <td>{c.compania_seguro || '—'}</td>
+                      <td>{c.numero_poliza || '—'}</td>
+                      <td>
+                        <button className="action-btn action-btn--soat" onClick={() => setActiveModalCarta(c)}>
+                          Aprobar Carta
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {section === 'pendiente_pago' && (
+            <div className="table-wrapper">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>DNI</th><th>Paciente</th><th>Especialidad</th>
+                    <th>Médico</th><th>Fecha</th><th>Hora</th><th>Tarifa</th><th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredCitas.map(c => (
+                    <tr key={c.id}>
+                      <td>{c.dni_paciente}</td>
+                      <td><strong>{c.nombres} {c.apellidos}</strong></td>
+                      <td>{c.nombre_especialidad}</td>
+                      <td>{c.medico_nombre}</td>
+                      <td>{c.fecha_cita ?? '—'}</td>
+                      <td>{c.hora_inicio_cita ?? '—'}</td>
+                      <td><strong>S/ {parseFloat(c.tarifa_aplicada || 0).toFixed(2)}</strong></td>
+                      <td><span className="level-badge level-badge--warning">Esperando pago digital</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -159,14 +242,9 @@ export default function Dashboard({ section, onUpdateBadges }) {
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th>DNI</th>
-                    <th>Paciente</th>
-                    <th>Especialidad</th>
-                    <th>Médico</th>
-                    <th>Fecha</th>
-                    <th>Hora</th>
-                    <th>Tipo</th>
-                    <th>Acción</th>
+                    <th>DNI</th><th>Paciente</th><th>Especialidad</th>
+                    <th>Médico</th><th>Fecha</th><th>Hora</th><th>Tipo</th>
+                    <th>Pago</th><th>Acción</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -184,11 +262,33 @@ export default function Dashboard({ section, onUpdateBadges }) {
                         </span>
                       </td>
                       <td>
-                        <button
-                          className="action-btn action-btn--confirm"
-                          onClick={() => handleConfirmAsistencia(c.id, c.nombres)}
-                        >
-                          Confirmar Cita
+
+                        {c.tipo_paciente === 'Particular' && c.canal_pago === 'presencial' ? (
+                          c.pago_confirmado ? (
+                            <span className="pago-badge pago-badge--si">✓ Pagado</span>
+                          ) : (
+                            <span className="pago-badge pago-badge--no">Pendiente</span>
+                          )
+                        ) : (
+                          <span className="text-muted">—</span>
+                        )}
+                      </td>
+                      <td className="action-cell">
+
+                        {c.tipo_paciente === 'Particular' && c.canal_pago === 'presencial' && !c.pago_confirmado && (
+                          <button
+                            className="action-btn"
+                            onClick={() => handleConfirmarPagoPresencial(c.id, c.nombres)}
+                            title="Confirmar que el paciente pagó en Caja"
+                          >
+                            <Wallet size={13} /> Confirmar Pago
+                          </button>
+                        )}
+                        <button className="action-btn action-btn--confirm" onClick={() => handleMarcarAtendido(c.id, c.nombres)}>
+                          <CheckCircle size={13} /> Atendido
+                        </button>
+                        <button className="action-btn action-btn--danger" onClick={() => handleMarcarNoAsistio(c.id, c.nombres)}>
+                          <UserX size={13} /> No Asistió
                         </button>
                       </td>
                     </tr>
@@ -203,13 +303,8 @@ export default function Dashboard({ section, onUpdateBadges }) {
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th>DNI</th>
-                    <th>Paciente</th>
-                    <th>Especialidad</th>
-                    <th>Médico</th>
-                    <th>Fecha</th>
-                    <th>Tarifa</th>
-                    <th>Tipo</th>
+                    <th>DNI</th><th>Paciente</th><th>Especialidad</th>
+                    <th>Médico</th><th>Fecha</th><th>Tarifa</th><th>Tipo</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -238,13 +333,8 @@ export default function Dashboard({ section, onUpdateBadges }) {
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th>ID</th>
-                    <th>DNI</th>
-                    <th>Paciente</th>
-                    <th>Especialidad</th>
-                    <th>Médico</th>
-                    <th>Fecha</th>
-                    <th>Estado</th>
+                    <th>ID</th><th>DNI</th><th>Paciente</th>
+                    <th>Especialidad</th><th>Médico</th><th>Fecha</th><th>Estado</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -256,9 +346,7 @@ export default function Dashboard({ section, onUpdateBadges }) {
                       <td>{c.nombre_especialidad}</td>
                       <td>{c.medico_nombre}</td>
                       <td>{c.fecha_cita ?? '—'}</td>
-                      <td>
-                        <span className="level-badge level-badge--success">{c.estado_cita}</span>
-                      </td>
+                      <td><span className="level-badge level-badge--success">{c.estado_cita}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -272,14 +360,14 @@ export default function Dashboard({ section, onUpdateBadges }) {
         <ModalAsignar
           cita={activeModalCita}
           onClose={() => setActiveModalCita(null)}
-          onConfirm={handleConfirmAsignacion}
+          onConfirm={handleCoordinar}
         />
       )}
-      {activeModalSoat && (
+      {activeModalCarta && (
         <ModalSeguro
-          cita={activeModalSoat}
-          onClose={() => setActiveModalSoat(null)}
-          onConfirm={handleConfirmSOAT}
+          cita={activeModalCarta}
+          onClose={() => setActiveModalCarta(null)}
+          onConfirm={handleAprobarCarta}
         />
       )}
     </div>

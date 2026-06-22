@@ -1,15 +1,21 @@
 import React from 'react';
-import { Menu, UserCircle2 } from 'lucide-react';
+import { Menu, UserCircle2, LogOut } from 'lucide-react';
 
-export default function Topbar({ title, icon: Icon, isOnline, user, onToggleMenu }) {
+export default function Topbar({ title, icon: Icon, isOnline, user, onToggleMenu, onLogout }) {
+  const handleLogout = () => {
+    if (window.confirm('¿Seguro que deseas cerrar sesión?')) {
+      onLogout();
+    }
+  };
+
   return (
     <header className="topbar">
       <div className="topbar__left">
-        <button className="btn-hamburger" id="btn-hamburger" onClick={onToggleMenu}>
+        <button className="btn-hamburger" onClick={onToggleMenu}>
           <Menu size={20} />
         </button>
         <div className="topbar__title">
-          {Icon && <Icon size={22} style={{ marginRight: "10px", color: "var(--primary-action)" }} />}
+          {Icon && <Icon size={22} style={{ marginRight: '10px', color: 'var(--primary-action)' }} />}
           <h1>{title}</h1>
         </div>
       </div>
@@ -24,6 +30,9 @@ export default function Topbar({ title, icon: Icon, isOnline, user, onToggleMenu
             <span className="user-name">{user.name}</span>
             <span className="user-role" style={{ textTransform: 'capitalize' }}>{user.role}</span>
           </div>
+          <button className="btn-logout" onClick={handleLogout} title="Cerrar sesión">
+            <LogOut size={18} />
+          </button>
         </div>
       </div>
     </header>
