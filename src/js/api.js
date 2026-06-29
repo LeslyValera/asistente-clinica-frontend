@@ -50,6 +50,13 @@ export const API = {
     });
   },
 
+  async rechazarCarta(id, motivoRechazo) {
+    return this.fetchBase(`${CONFIG.ENDPOINTS.CITAS}/${id}/rechazar-carta`, {
+      method: 'PATCH',
+      body: JSON.stringify({ motivo_rechazo: motivoRechazo }),
+    });
+  },
+
   async marcarAtendido(id) {
     return this.fetchBase(`${CONFIG.ENDPOINTS.CITAS}/${id}/marcar-atendido`, { method: 'PATCH' });
   },
@@ -76,14 +83,89 @@ export const API = {
     });
   },
 
-  async getMedicos() {
-    const data = await this.fetchBase(CONFIG.ENDPOINTS.MEDICOS);
+  async getEspecialidades() {
+    const data = await this.fetchBase(CONFIG.ENDPOINTS.ESPECIALIDADES);
+    return Array.isArray(data) ? data : (data?.data ?? []);
+  },
+
+  async validarPaciente(documento, tipoDocumento = 'DNI') {
+    return this.fetchBase(CONFIG.ENDPOINTS.VALIDAR_PACIENTE, {
+      method: 'POST',
+      body: JSON.stringify({ dni: documento, tipo_documento: tipoDocumento }),
+    });
+  },
+
+  async registrarCitaManual(payload) {
+    return this.fetchBase(CONFIG.ENDPOINTS.REGISTRAR_MANUAL, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async getReportes() {
+    return this.fetchBase(CONFIG.ENDPOINTS.REPORTES);
+  },
+
+  async getMedicos(especialidad = null) {
+    const query = especialidad ? `?especialidad=${encodeURIComponent(especialidad)}` : '';
+    const data = await this.fetchBase(`${CONFIG.ENDPOINTS.MEDICOS}${query}`);
     return Array.isArray(data) ? data : (data?.data ?? data?.medicos ?? []);
   },
 
   async getLogs() {
     const data = await this.fetchBase(CONFIG.ENDPOINTS.LOGS);
     return Array.isArray(data) ? data : [];
+  },
+
+  // --- Usuarios CRUD ---
+  async getUsuarios() {
+    const data = await this.fetchBase(CONFIG.ENDPOINTS.USUARIOS);
+    return Array.isArray(data) ? data : [];
+  },
+
+  async crearUsuario(payload) {
+    return this.fetchBase(CONFIG.ENDPOINTS.USUARIOS, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async editarUsuario(id, payload) {
+    return this.fetchBase(`${CONFIG.ENDPOINTS.USUARIOS}/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async eliminarUsuario(id) {
+    return this.fetchBase(`${CONFIG.ENDPOINTS.USUARIOS}/${id}`, {
+      method: 'DELETE',
+    });
+  },
+
+  async resetPasswordUsuario(id, nuevaPassword) {
+    return this.fetchBase(`${CONFIG.ENDPOINTS.USUARIOS}/${id}/reset-password`, {
+      method: 'PATCH',
+      body: JSON.stringify({ nueva_password: nuevaPassword }),
+    });
+  },
+
+  async reemplazarPasswordDeveloper(nuevaPassword) {
+    return this.fetchBase(CONFIG.ENDPOINTS.REEMPLAZAR_PASSWORD_DEV, {
+      method: 'PATCH',
+      body: JSON.stringify({ nueva_password: nuevaPassword }),
+    });
+  },
+
+  async getWhatsAppMetrics() {
+    return this.fetchBase(CONFIG.ENDPOINTS.WHATSAPP_METRICS);
+  },
+
+  async cambiarPasswordPropia(passwordActual, nuevaPassword) {
+    return this.fetchBase(CONFIG.ENDPOINTS.CAMBIAR_PASSWORD, {
+      method: 'PATCH',
+      body: JSON.stringify({ password_actual: passwordActual, nueva_password: nuevaPassword }),
+    });
   },
 
   async verificarConexion() {

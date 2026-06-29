@@ -72,7 +72,7 @@ export default function Login() {
         </form>
 
         <p className="login-card__footer">
-          Fase de pruebas — usa una de las 4 credenciales de rol generadas con seedUsuariosPrueba.js
+          Fase de pruebas
         </p>
       </div>
     </div>

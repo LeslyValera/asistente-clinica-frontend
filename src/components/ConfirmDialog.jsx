@@ -1,8 +1,14 @@
-import React, { useState } from 'react';
-import { AlertTriangle, X } from 'lucide-react';
+import React, { useState } from "react";
+import { AlertTriangle, X } from "lucide-react";
 
-export default function ConfirmDialog({ titulo, descripcion, onConfirm, onCancel, requiereMotivo = true }) {
-  const [motivo, setMotivo] = useState('');
+export default function ConfirmDialog({
+  titulo,
+  descripcion,
+  onConfirm,
+  onCancel,
+  requiereMotivo = true,
+}) {
+  const [motivo, setMotivo] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const motivoValido = !requiereMotivo || motivo.trim().length >= 5;
@@ -17,38 +23,52 @@ export default function ConfirmDialog({ titulo, descripcion, onConfirm, onCancel
   };
 
   return (
-    <div className="modal-backdrop" onClick={e => e.target === e.currentTarget && onCancel()}>
+    <div
+      className="modal-backdrop"
+      onClick={(e) => e.target === e.currentTarget && onCancel()}
+    >
       <div className="modal modal--small">
         <div className="modal__header">
-          <div className="modal__header-icon modal__header-icon--danger"><AlertTriangle size={20} /></div>
+          <div className="modal__header-icon modal__header-icon--danger">
+            <AlertTriangle size={20} />
+          </div>
           <div>
             <h2 className="modal__title">{titulo}</h2>
             {descripcion && <p className="modal__subtitle">{descripcion}</p>}
           </div>
-          <button className="modal__close" onClick={onCancel}><X size={18} /></button>
+          <button className="modal__close" onClick={onCancel}>
+            <X size={18} />
+          </button>
         </div>
 
         <div className="modal__body">
           {requiereMotivo && (
             <div className="form-group">
-              <label className="form-label">Motivo (obligatorio, mínimo 5 caracteres)</label>
+              <label className="form-label">
+                Motivo (obligatorio, mínimo 5 caracteres)
+              </label>
               <textarea
                 className="form-input"
                 rows="2"
                 value={motivo}
-                onChange={e => setMotivo(e.target.value)}
+                onChange={(e) => setMotivo(e.target.value)}
                 placeholder="Ej: El paciente solicitó cancelar por error en el registro"
                 autoFocus
               />
             </div>
           )}
           <p className="confirm-dialog__warning">
-            Esta acción quedará registrada en el historial de auditoría del sistema.
+            Esta acción quedará registrada en el historial de auditoría del
+            sistema.
           </p>
         </div>
 
         <div className="modal__footer">
-          <button className="btn btn--ghost" onClick={onCancel} disabled={submitting}>
+          <button
+            className="btn btn--ghost"
+            onClick={onCancel}
+            disabled={submitting}
+          >
             Cancelar
           </button>
           <button
@@ -56,7 +76,7 @@ export default function ConfirmDialog({ titulo, descripcion, onConfirm, onCancel
             onClick={handleConfirm}
             disabled={!motivoValido || submitting}
           >
-            {submitting ? 'Procesando...' : 'Sí, confirmar'}
+            {submitting ? "Procesando..." : "Sí, confirmar"}
           </button>
         </div>
       </div>

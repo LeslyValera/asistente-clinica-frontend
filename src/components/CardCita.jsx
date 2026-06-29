@@ -1,20 +1,41 @@
-import React from 'react';
-import { User, Shield, CreditCard, Stethoscope, Sun, Moon, Clock, UserPlus } from 'lucide-react';
+import React from "react";
+import {
+  User,
+  Shield,
+  CreditCard,
+  Stethoscope,
+  Sun,
+  Moon,
+  Clock,
+  UserPlus,
+  Edit3,
+  Trash2,
+} from "lucide-react";
 
-export default function CardCita({ cita, onAsignarClick }) {
-  const nombreCompleto = `${cita.nombres || ""} ${cita.apellidos || ""}`.trim() || "Sin nombre";
+export default function CardCita({
+  cita,
+  orden,
+  onAsignarClick,
+  onEditarClick,
+  onCancelarClick,
+}) {
+  const nombreCompleto =
+    `${cita.nombres || ""} ${cita.apellidos || ""}`.trim() || "Sin nombre";
   const pref = (cita.preferencia_horaria || "").toLowerCase();
   const esManana = pref.includes("ma");
   const esSoat = cita.tipo_paciente === "Seguro SOAT";
 
   return (
     <article className="cita-card">
-      <div className="cita-card__header" style={esSoat ? { background: "var(--success-float)" } : {}}>
+      <div
+        className="cita-card__header"
+        style={esSoat ? { background: "var(--success-float)" } : {}}
+      >
         <span className="cita-card__type-badge">
           {esSoat ? <Shield size={14} /> : <User size={14} />}
           {cita.tipo_paciente || "Particular"}
         </span>
-        <span className="cita-card__status">{cita.estado_cita || ""}</span>
+        <span className="orden-badge orden-badge--card">#{orden}</span>
       </div>
       <div className="cita-card__body">
         <div className="cita-card__patient">
@@ -25,13 +46,21 @@ export default function CardCita({ cita, onAsignarClick }) {
         </div>
         <div className="cita-card__details">
           <div className="detail-item">
-            <span className="detail-label"><Stethoscope size={14} /> Especialidad</span>
-            <span className="detail-value">{cita.nombre_especialidad || "—"}</span>
+            <span className="detail-label">
+              <Stethoscope size={14} /> Especialidad
+            </span>
+            <span className="detail-value">
+              {cita.nombre_especialidad || "—"}
+            </span>
           </div>
           <div className="detail-item">
-            <span className="detail-label">{esManana ? <Sun size={14} /> : <Moon size={14} />} Preferencia</span>
+            <span className="detail-label">
+              {esManana ? <Sun size={14} /> : <Moon size={14} />} Preferencia
+            </span>
             <span className="detail-value">
-              <span className={`pref-chip ${esManana ? 'pref-chip--manana' : 'pref-chip--tarde'}`}>
+              <span
+                className={`pref-chip ${esManana ? "pref-chip--manana" : "pref-chip--tarde"}`}
+              >
                 {cita.preferencia_horaria || "—"}
               </span>
             </span>
@@ -39,10 +68,31 @@ export default function CardCita({ cita, onAsignarClick }) {
         </div>
       </div>
       <div className="cita-card__footer">
-        <span className="cita-card__date"><Clock size={14} /> Pendiente asignación</span>
-        <button className="btn btn--primary btn--sm btn-asignar" onClick={() => onAsignarClick(cita)}>
-          <UserPlus size={14} /> Asignar Médico
-        </button>
+        <span className="cita-card__date">
+          <Clock size={14} /> Pendiente asignación
+        </span>
+        <div style={{ display: "flex", gap: 6 }}>
+          <button
+            className="btn btn--primary btn--sm btn-asignar"
+            onClick={() => onAsignarClick(cita)}
+          >
+            <UserPlus size={14} /> Asignar
+          </button>
+          <button
+            className="btn btn--ghost btn--sm btn--icon-only"
+            onClick={() => onEditarClick(cita)}
+            title="Editar cita"
+          >
+            <Edit3 size={14} />
+          </button>
+          <button
+            className="btn btn--danger btn--sm btn--icon-only"
+            onClick={() => onCancelarClick(cita)}
+            title="Cancelar cita"
+          >
+            <Trash2 size={14} />
+          </button>
+        </div>
       </div>
     </article>
   );
