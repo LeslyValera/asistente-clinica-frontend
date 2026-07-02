@@ -143,7 +143,7 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
   const mostrarFormulario =
     pacienteEncontrado || pacienteNuevoReniec || pacienteExtranjeroNuevo;
 
-  const esSeguro = tipoPaciente === "Seguro" || tipoPaciente === "Seguro SOAT";
+  const esSeguro = tipoPaciente === "Seguro SOAT";
   const esMenor =
     paciente &&
     !requiereDatosManuales &&
@@ -200,7 +200,7 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
         tipo_paciente: tipoPaciente,
         preferencia_horaria: preferencia,
         telefono: telefono.replace(/[^0-9]/g, "").trim() || null,
-        numero_poliza: esSeguro ? numeroPoliza.trim() || null : null,
+        placa_vehiculo: esSeguro ? numeroPoliza.trim() || null : null,
         compania_seguro: esSeguro ? companiaSeguro.trim() || null : null,
         es_menor_edad: esMenor || false,
         dni_apoderado: esMenor ? dniApoderado.trim() : null,
@@ -260,7 +260,6 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
             </select>
           </div>
 
-          {/* Número de documento */}
           <div className="form-group">
             <label className="form-label">
               <CreditCard size={14} /> N° de Documento
@@ -438,7 +437,6 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
                   onChange={(e) => setTipoPaciente(e.target.value)}
                 >
                   <option value="Particular">Particular</option>
-                  <option value="Seguro">Seguro</option>
                   <option value="Seguro SOAT">Seguro SOAT</option>
                 </select>
               </div>
@@ -464,7 +462,7 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
                     <input
                       type="text"
                       className="form-input"
-                      placeholder="Número de póliza o placa vehicular (SOAT)"
+                      placeholder="Placa del vehículo (ej: ABC-123)"
                       value={numeroPoliza}
                       onChange={(e) => setNumeroPoliza(e.target.value)}
                     />

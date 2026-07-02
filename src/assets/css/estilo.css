@@ -287,7 +287,7 @@ textarea {
 }
 
 .sidebar-overlay {
-  display: none; /* invisible en desktop: el sidebar ya está siempre visible */
+  display: none;
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
@@ -1065,7 +1065,6 @@ textarea {
   background: rgba(231, 76, 60, 0.08);
 }
 
-/* Tabs de perfil */
 .perfil-tabs {
   display: flex;
   gap: 4px;
@@ -1095,7 +1094,6 @@ textarea {
   font-weight: 600;
 }
 
-/* Perfil page layout */
 .perfil-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1556,12 +1554,12 @@ textarea.form-input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
+  min-width: 24px;
   height: 24px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  color: #fff;
-  background: var(--primary-action, #0a8d6e);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary-action);
+  background: rgba(3, 140, 157, 0.08);
   border-radius: 6px;
   padding: 0 6px;
   letter-spacing: 0.02em;
@@ -1636,6 +1634,226 @@ textarea.form-input {
 .cell-small {
   font-size: 0.72rem;
   color: var(--text-secondary, #888);
+}
+
+.coord-tabs {
+  display: flex;
+  gap: 0;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid rgba(221, 221, 221, 0.6);
+}
+
+.coord-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.coord-tab:hover {
+  background: rgba(3, 140, 157, 0.04);
+}
+
+.coord-tab--active {
+  color: var(--primary-action);
+  background: rgba(3, 140, 157, 0.06);
+}
+
+.coord-tab--active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 3px;
+  background: var(--primary-action);
+  border-radius: 3px 3px 0 0;
+}
+
+.coord-tab__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(3, 140, 157, 0.1);
+  color: var(--primary-action);
+}
+
+.coord-tab--active .coord-tab__count {
+  background: var(--primary-action);
+  color: var(--white);
+}
+
+.coord-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coord-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(221, 221, 221, 0.5);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.coord-row:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.coord-row__order {
+  flex-shrink: 0;
+}
+
+.coord-row__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.coord-row__main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.coord-row__name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.coord-row__dni {
+  font-size: 0.72rem;
+  color: rgba(73, 72, 72, 0.5);
+}
+
+.coord-row__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.coord-row__detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: rgba(73, 72, 72, 0.7);
+}
+
+.coord-row__detail svg {
+  color: var(--primary-action);
+  opacity: 0.6;
+}
+
+.coord-row__hora {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.coord-row__badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.coord-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-date-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  color: var(--text-dark);
+}
+
+.filter-date-picker svg {
+  color: var(--primary-action);
+  flex-shrink: 0;
+}
+
+.filter-date-input {
+  border: none;
+  outline: none;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  color: var(--text-dark);
+  background: transparent;
+  width: 130px;
+  cursor: pointer;
+}
+
+.filter-date-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text-dark);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.filter-date-clear:hover {
+  background: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+}
+
+.empty-state--compact {
+  padding: 40px 20px;
+}
+
+.empty-state--compact h3 {
+  font-size: 0.92rem;
+  margin-top: 10px;
 }
 
 .toast-container {
@@ -2007,6 +2225,21 @@ textarea.form-input {
 
   .table-wrapper {
     overflow-x: auto;
+  }
+
+  .coord-row {
+    flex-wrap: wrap;
+  }
+
+  .coord-row__badges {
+    flex-direction: row;
+  }
+
+  .coord-row__actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top: 1px solid rgba(221, 221, 221, 0.4);
   }
 
   .charts-grid {

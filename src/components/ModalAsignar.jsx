@@ -24,11 +24,11 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
   const [companiaSeguro, setCompaniaSeguro] = useState(
     cita.compania_seguro || "",
   );
-  const [numeroPoliza, setNumeroPoliza] = useState(cita.numero_poliza || "");
+  const [numeroPoliza, setNumeroPoliza] = useState(cita.placa_vehiculo || cita.numero_poliza || "");
   const [submitting, setSubmitting] = useState(false);
 
   const esSeguro =
-    cita.tipo_paciente === "Seguro" || cita.tipo_paciente === "Seguro SOAT";
+    cita.tipo_paciente === "Seguro SOAT";
 
   const ahoraISO = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
     .toISOString()
@@ -69,7 +69,7 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
       };
       if (esSeguro) {
         payload.compania_seguro = companiaSeguro.trim() || null;
-        payload.numero_poliza = numeroPoliza.trim() || null;
+        payload.placa_vehiculo = numeroPoliza.trim() || null;
       }
       await onConfirm(cita.id, payload);
       onClose();
@@ -153,7 +153,7 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
                 <input
                   type="text"
                   className="form-input"
-                  placeholder="Número de póliza o placa vehicular (SOAT)"
+                  placeholder="Placa del vehículo (ej: ABC-123)"
                   value={numeroPoliza}
                   onChange={(e) => setNumeroPoliza(e.target.value)}
                 />

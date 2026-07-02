@@ -14,6 +14,10 @@ import {
   Trash2,
   MoreVertical,
   Calendar,
+  ArrowUpDown,
+  X,
+  Stethoscope,
+  User,
 } from "lucide-react";
 import { API } from "../js/api";
 import { CONFIG } from "../js/config";
@@ -59,7 +63,7 @@ function formatOrden(fechaRegistro) {
 }
 
 function PagoBadge({ cita }) {
-  if (cita.tipo_paciente === "Seguro" || cita.tipo_paciente === "Seguro SOAT") {
+  if (cita.tipo_paciente === "Seguro SOAT") {
     return (
       <span className="pago-badge pago-badge--seguro">
         <Shield size={11} /> Seguro
@@ -98,7 +102,8 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
   const [activeModalCancelar, setActiveModalCancelar] = useState(null);
   const [activeModalRechazo, setActiveModalRechazo] = useState(null);
   const [filtroTipo, setFiltroTipo] = useState("todos");
-  const [filtroFecha, setFiltroFecha] = useState("todas");
+  const [filtroFechaInput, setFiltroFechaInput] = useState("");
+  const [ordenHora, setOrdenHora] = useState("asc");
 
   const fetchCitas = async () => {
     setLoading(true);
@@ -129,7 +134,8 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
   useEffect(() => {
     setCitas([]);
     setFiltroTipo("todos");
-    setFiltroFecha("todas");
+    setFiltroFechaInput("");
+    setOrdenHora("asc");
     fetchCitas();
   }, [section]);
 
@@ -193,60 +199,51 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
     fetchCitas();
   };
 
-  const hoy = new Date();
-  const hoyStr = hoy.toISOString().slice(0, 10);
-  const mananaStr = new Date(hoy.getTime() + 86400000)
-    .toISOString()
-    .slice(0, 10);
-  const semanaStr = new Date(hoy.getTime() + 7 * 86400000)
-    .toISOString()
-    .slice(0, 10);
-
   const getFechaCita = (c) =>
     c.fecha_cita ? new Date(c.fecha_cita).toISOString().slice(0, 10) : null;
 
-  const filteredCitas = citas.filter((c) => {
-    const q = searchQuery.toLowerCase().trim();
-    const matchSearch =
-      !q ||
-      String(c.dni_paciente || "")
-        .toLowerCase()
-        .includes(q) ||
-      `${c.nombres || ""} ${c.apellidos || ""}`.toLowerCase().includes(q);
+  const getHoraSort = (c) => c.hora_inicio_cita || "99:99";
 
-    if (!matchSearch) return false;
+  const filteredCitas = citas
+    .filter((c) => {
+      const q = searchQuery.toLowerCase().trim();
+      const matchSearch =
+        !q ||
+        String(c.dni_paciente || "")
+          .toLowerCase()
+          .includes(q) ||
+        `${c.nombres || ""} ${c.apellidos || ""}`.toLowerCase().includes(q);
 
-    if (filtroFecha !== "todas") {
-      const fc = getFechaCita(c);
-      if (!fc) return false;
-      if (filtroFecha === "hoy" && fc !== hoyStr) return false;
-      if (filtroFecha === "manana" && fc !== mananaStr) return false;
-      if (filtroFecha === "semana" && fc > semanaStr) return false;
-    }
+      if (!matchSearch) return false;
 
-    if (filtroTipo === "particular") return c.tipo_paciente === "Particular";
-    if (filtroTipo === "seguro")
-      return c.tipo_paciente === "Seguro" || c.tipo_paciente === "Seguro SOAT";
-    return true;
-  });
+      if (filtroFechaInput) {
+        const fc = getFechaCita(c);
+        if (!fc || fc !== filtroFechaInput) return false;
+      }
 
-  const citasHoy = citas.filter((c) => getFechaCita(c) === hoyStr).length;
-  const citasManana = citas.filter((c) => getFechaCita(c) === mananaStr).length;
-  const citasSemana = citas.filter((c) => {
-    const fc = getFechaCita(c);
-    return fc && fc >= hoyStr && fc <= semanaStr;
-  }).length;
+      if (filtroTipo === "particular") return c.tipo_paciente === "Particular";
+      if (filtroTipo === "seguro") return c.tipo_paciente === "Seguro SOAT";
+      return true;
+    })
+    .sort((a, b) => {
+      if (section === "coordinadas" || section === "confirmadas") {
+        const ha = getHoraSort(a);
+        const hb = getHoraSort(b);
+        return ordenHora === "asc" ? ha.localeCompare(hb) : hb.localeCompare(ha);
+      }
+      return 0;
+    });
+
   const showFechaFilter =
-    section === "coordinadas" || section === "pendiente_pago";
+    section === "coordinadas" || section === "pendiente_pago" || section === "confirmadas";
+  const showTipoFilter = section === "confirmadas";
 
   const particulares = filteredCitas.filter(
     (c) => c.tipo_paciente === "Particular",
   );
   const asegurados = filteredCitas.filter(
-    (c) => c.tipo_paciente === "Seguro" || c.tipo_paciente === "Seguro SOAT",
+    (c) => c.tipo_paciente === "Seguro SOAT",
   );
-
-  const showTipoFilter = section === "coordinadas" || section === "confirmadas";
 
   const titulosPorSeccion = {
     particulares: "Solicitudes Particulares — Pendientes de Coordinación",
@@ -283,30 +280,32 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
             />
           </div>
           {showFechaFilter && (
-            <div className="filter-tabs">
+            <div className="filter-group">
+              <div className="filter-date-picker">
+                <Calendar size={14} />
+                <input
+                  type="date"
+                  className="filter-date-input"
+                  value={filtroFechaInput}
+                  onChange={(e) => setFiltroFechaInput(e.target.value)}
+                />
+                {filtroFechaInput && (
+                  <button
+                    className="filter-date-clear"
+                    onClick={() => setFiltroFechaInput("")}
+                    title="Limpiar fecha"
+                  >
+                    <X size={12} />
+                  </button>
+                )}
+              </div>
               <button
-                className={`filter-tab ${filtroFecha === "todas" ? "filter-tab--active" : ""}`}
-                onClick={() => setFiltroFecha("todas")}
+                className={`filter-tab ${ordenHora === "asc" ? "" : "filter-tab--active"}`}
+                onClick={() => setOrdenHora((p) => (p === "asc" ? "desc" : "asc"))}
+                title="Ordenar por hora"
               >
-                Todas ({citas.length})
-              </button>
-              <button
-                className={`filter-tab ${filtroFecha === "hoy" ? "filter-tab--active" : ""}`}
-                onClick={() => setFiltroFecha("hoy")}
-              >
-                <Calendar size={12} /> Hoy ({citasHoy})
-              </button>
-              <button
-                className={`filter-tab ${filtroFecha === "manana" ? "filter-tab--active" : ""}`}
-                onClick={() => setFiltroFecha("manana")}
-              >
-                Mañana ({citasManana})
-              </button>
-              <button
-                className={`filter-tab ${filtroFecha === "semana" ? "filter-tab--active" : ""}`}
-                onClick={() => setFiltroFecha("semana")}
-              >
-                7 días ({citasSemana})
+                <ArrowUpDown size={12} />
+                Hora {ordenHora === "asc" ? "↑" : "↓"}
               </button>
             </div>
           )}
@@ -357,7 +356,7 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
           <div className="loader"></div>
           <span>Sincronizando flujos con el Servidor…</span>
         </div>
-      ) : filteredCitas.length === 0 ? (
+      ) : filteredCitas.length === 0 && section !== "coordinadas" ? (
         <div className="empty-state">
           <CalendarX2 size={48} />
           <h3>Bandeja sin registros activos</h3>
@@ -416,7 +415,7 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
                         )}
                       </td>
                       <td>
-                        {c.numero_poliza || (
+                        {c.placa_vehiculo || c.numero_poliza || (
                           <span className="text-muted">—</span>
                         )}
                       </td>
@@ -484,7 +483,7 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
                       <td>{c.medico_nombre}</td>
                       <td>{formatFecha(c.fecha_cita)}</td>
                       <td>{c.compania_seguro || "—"}</td>
-                      <td>{c.numero_poliza || "—"}</td>
+                      <td>{c.placa_vehiculo || c.numero_poliza || "—"}</td>
                       <td className="action-cell">
                         <button
                           className="action-btn action-btn--soat"
@@ -634,41 +633,45 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
 
           {section === "coordinadas" && (
             <>
-              {filtroTipo === "todos" &&
-              particulares.length > 0 &&
-              asegurados.length > 0 ? (
-                <>
-                  <h3 className="group-heading">
-                    <CreditCard size={16} /> Particulares{" "}
-                    <span className="group-count">{particulares.length}</span>
-                  </h3>
-                  <CoordinadasTable
-                    citas={particulares}
-                    onConfirmarPago={handleConfirmarPagoPresencial}
-                    onAtendido={handleMarcarAtendido}
-                    onNoAsistio={handleMarcarNoAsistio}
-                    onEditar={setActiveModalEditar}
-                    onCancelar={setActiveModalCancelar}
-                  />
-                  <h3 className="group-heading" style={{ marginTop: "2rem" }}>
-                    <Shield size={16} /> Seguro / SOAT{" "}
-                    <span className="group-count">{asegurados.length}</span>
-                  </h3>
-                  <CoordinadasTable
-                    citas={asegurados}
-                    onConfirmarPago={handleConfirmarPagoPresencial}
-                    onAtendido={handleMarcarAtendido}
-                    onNoAsistio={handleMarcarNoAsistio}
-                    onEditar={setActiveModalEditar}
-                    onCancelar={setActiveModalCancelar}
-                  />
-                </>
+              <div className="coord-tabs">
+                <button
+                  className={`coord-tab ${filtroTipo === "todos" ? "coord-tab--active" : ""}`}
+                  onClick={() => setFiltroTipo("todos")}
+                >
+                  Todas
+                  <span className="coord-tab__count">{filteredCitas.length}</span>
+                </button>
+                <button
+                  className={`coord-tab ${filtroTipo === "particular" ? "coord-tab--active" : ""}`}
+                  onClick={() => setFiltroTipo("particular")}
+                >
+                  <CreditCard size={14} />
+                  Particulares
+                  <span className="coord-tab__count">{particulares.length}</span>
+                </button>
+                <button
+                  className={`coord-tab ${filtroTipo === "seguro" ? "coord-tab--active" : ""}`}
+                  onClick={() => setFiltroTipo("seguro")}
+                >
+                  <Shield size={14} />
+                  SOAT
+                  <span className="coord-tab__count">{asegurados.length}</span>
+                </button>
+              </div>
+
+              {filteredCitas.length === 0 ? (
+                <div className="empty-state empty-state--compact">
+                  <CalendarX2 size={36} />
+                  <h3>No hay citas coordinadas</h3>
+                </div>
               ) : (
                 <CoordinadasTable
                   citas={filteredCitas}
                   onConfirmarPago={handleConfirmarPagoPresencial}
                   onAtendido={handleMarcarAtendido}
                   onNoAsistio={handleMarcarNoAsistio}
+                  onEditar={setActiveModalEditar}
+                  onCancelar={setActiveModalCancelar}
                 />
               )}
             </>
@@ -713,7 +716,7 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
                       </td>
                       <td>
                         <span
-                          className={`type-chip ${c.tipo_paciente === "Seguro SOAT" || c.tipo_paciente === "Seguro" ? "type-chip--soat" : "type-chip--particular"}`}
+                          className={`type-chip ${c.tipo_paciente === "Seguro SOAT" ? "type-chip--soat" : "type-chip--particular"}`}
                         >
                           {c.tipo_paciente}
                         </span>
@@ -899,8 +902,8 @@ function ModalRechazarCarta({ cita, onClose, onConfirm }) {
               <span className="info-value">{cita.compania_seguro || "—"}</span>
             </div>
             <div className="info-item">
-              <span className="info-label">N° Póliza</span>
-              <span className="info-value">{cita.numero_poliza || "—"}</span>
+              <span className="info-label">Placa Vehículo</span>
+              <span className="info-value">{cita.placa_vehiculo || cita.numero_poliza || "—"}</span>
             </div>
             <div className="info-item">
               <span className="info-label">Especialidad</span>
@@ -958,95 +961,88 @@ function CoordinadasTable({
   onCancelar,
 }) {
   return (
-    <div className="table-wrapper">
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>DNI</th>
-            <th>Paciente</th>
-            <th>Especialidad</th>
-            <th>Médico</th>
-            <th>Fecha Cita</th>
-            <th>Hora</th>
-            <th>Tipo</th>
-            <th>Pago</th>
-            <th>Acción</th>
-          </tr>
-        </thead>
-        <tbody>
-          {citas.map((c, i) => (
-            <tr key={c.id}>
-              <td>
-                <OrdenLlegada index={i} />
-              </td>
-              <td>{c.dni_paciente}</td>
-              <td>
-                <strong>
-                  {c.nombres} {c.apellidos}
-                </strong>
-              </td>
-              <td>{c.nombre_especialidad}</td>
-              <td>{c.medico_nombre}</td>
-              <td>{formatFecha(c.fecha_cita)}</td>
-              <td>{formatHora(c.hora_inicio_cita)}</td>
-              <td>
-                <span
-                  className={`type-chip ${c.tipo_paciente === "Seguro SOAT" || c.tipo_paciente === "Seguro" ? "type-chip--soat" : "type-chip--particular"}`}
-                >
-                  {c.tipo_paciente}
-                </span>
-              </td>
-              <td>
-                <PagoBadge cita={c} />
-              </td>
-              <td className="action-cell">
-                {c.tipo_paciente === "Particular" &&
-                  c.canal_pago === "presencial" &&
-                  !c.pago_confirmado && (
-                    <button
-                      className="action-btn"
-                      onClick={() => onConfirmarPago(c.id, c.nombres)}
-                      title="Confirmar pago en Caja"
-                    >
-                      <Wallet size={13} /> Pago
-                    </button>
-                  )}
+    <div className="coord-list">
+      {citas.map((c, i) => (
+        <div key={c.id} className="coord-row">
+          <div className="coord-row__order">
+            <span className="orden-badge">#{i + 1}</span>
+          </div>
+          <div className="coord-row__info">
+            <div className="coord-row__main">
+              <span className="coord-row__name">
+                {c.nombres} {c.apellidos}
+              </span>
+              <span className="coord-row__dni">{c.dni_paciente}</span>
+            </div>
+            <div className="coord-row__details">
+              <span className="coord-row__detail">
+                <Stethoscope size={13} /> {c.nombre_especialidad}
+              </span>
+              <span className="coord-row__detail">
+                <User size={13} /> {c.medico_nombre || "Sin asignar"}
+              </span>
+              <span className="coord-row__detail">
+                <Calendar size={13} /> {formatFecha(c.fecha_cita)}
+              </span>
+              <span className="coord-row__detail coord-row__hora">
+                <Clock size={13} /> {formatHora(c.hora_inicio_cita)}
+                {c.hora_fin_cita && ` – ${formatHora(c.hora_fin_cita)}`}
+              </span>
+            </div>
+          </div>
+          <div className="coord-row__badges">
+            <span
+              className={`type-chip ${c.tipo_paciente === "Seguro SOAT" ? "type-chip--soat" : "type-chip--particular"}`}
+            >
+              {c.tipo_paciente}
+            </span>
+            <PagoBadge cita={c} />
+          </div>
+          <div className="coord-row__actions">
+            {c.tipo_paciente === "Particular" &&
+              c.canal_pago === "presencial" &&
+              !c.pago_confirmado && (
                 <button
-                  className="action-btn action-btn--confirm"
-                  onClick={() => onAtendido(c.id, c.nombres)}
+                  className="action-btn"
+                  onClick={() => onConfirmarPago(c.id, c.nombres)}
+                  title="Confirmar pago en Caja"
                 >
-                  <CheckCircle size={13} /> Atendido
+                  <Wallet size={13} /> Pago
                 </button>
-                <ActionDropdown>
-                  <button
-                    className="action-dropdown__item action-dropdown__item--danger"
-                    onClick={() => onNoAsistio(c.id, c.nombres)}
-                  >
-                    <UserX size={13} /> No Asistió
-                  </button>
-                  {onEditar && (
-                    <button
-                      className="action-dropdown__item"
-                      onClick={() => onEditar(c)}
-                    >
-                      <Edit3 size={13} /> Editar
-                    </button>
-                  )}
-                  {onCancelar && (
-                    <button
-                      className="action-dropdown__item action-dropdown__item--danger"
-                      onClick={() => onCancelar(c)}
-                    >
-                      <Trash2 size={13} /> Cancelar
-                    </button>
-                  )}
-                </ActionDropdown>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+              )}
+            <button
+              className="action-btn action-btn--confirm"
+              onClick={() => onAtendido(c.id, c.nombres)}
+            >
+              <CheckCircle size={13} /> Atendido
+            </button>
+            <ActionDropdown>
+              <button
+                className="action-dropdown__item action-dropdown__item--danger"
+                onClick={() => onNoAsistio(c.id, c.nombres)}
+              >
+                <UserX size={13} /> No Asistió
+              </button>
+              {onEditar && (
+                <button
+                  className="action-dropdown__item"
+                  onClick={() => onEditar(c)}
+                >
+                  <Edit3 size={13} /> Editar
+                </button>
+              )}
+              {onCancelar && (
+                <button
+                  className="action-dropdown__item action-dropdown__item--danger"
+                  onClick={() => onCancelar(c)}
+                >
+                  <Trash2 size={13} /> Cancelar
+                </button>
+              )}
+            </ActionDropdown>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
