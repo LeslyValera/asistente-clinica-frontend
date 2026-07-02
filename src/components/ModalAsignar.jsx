@@ -19,6 +19,7 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
   const [medicos, setMedicos] = useState([]);
   const [loadingMedicos, setLoadingMedicos] = useState(true);
   const [selectedMedico, setSelectedMedico] = useState("");
+  const [medicoManual, setMedicoManual] = useState("");
   const [fechaHora, setFechaHora] = useState("");
   const [observaciones, setObservaciones] = useState("");
   const [companiaSeguro, setCompaniaSeguro] = useState(
@@ -43,9 +44,15 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
       .catch(() => setLoadingMedicos(false));
   }, [cita]);
 
+  const sinMedicos = !loadingMedicos && medicos.length === 0;
+
   const handleSubmit = async () => {
-    if (!selectedMedico) {
+    if (!sinMedicos && !selectedMedico) {
       alert("Por favor, seleccione un médico.");
+      return;
+    }
+    if (sinMedicos && !medicoManual.trim()) {
+      alert("Por favor, ingrese el nombre del médico.");
       return;
     }
     if (!fechaHora) {
@@ -62,11 +69,9 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
     }
     setSubmitting(true);
     try {
-      const payload = {
-        medico_id: selectedMedico,
-        fecha_hora: fechaHora,
-        observaciones: observaciones || null,
-      };
+      const payload = sinMedicos
+        ? { medico_nombre_manual: medicoManual.trim(), fecha_hora: fechaHora, observaciones: observaciones || null }
+        : { medico_id: selectedMedico, fecha_hora: fechaHora, observaciones: observaciones || null };
       if (esSeguro) {
         payload.compania_seguro = companiaSeguro.trim() || null;
         payload.placa_vehiculo = numeroPoliza.trim() || null;
@@ -172,36 +177,36 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
             <label className="form-label">
               <UserCog size={14} /> Médico de {cita.nombre_especialidad}
             </label>
-            <select
-              className="form-select"
-              value={selectedMedico}
-              onChange={(e) => setSelectedMedico(e.target.value)}
-              disabled={loadingMedicos}
-            >
-              {loadingMedicos ? (
+            {loadingMedicos ? (
+              <select className="form-select" disabled>
                 <option>— Cargando médicos… —</option>
-              ) : (
-                <>
-                  <option value="">— Seleccione un médico —</option>
-                  {medicos.length === 0 && (
-                    <option value="" disabled>
-                      No hay médicos registrados para esta especialidad
-                    </option>
-                  )}
-                  {medicos.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.nombre_completo}
-                    </option>
-                  ))}
-                </>
-              )}
-            </select>
-            {!loadingMedicos && medicos.length === 0 && (
-              <p className="text-muted" style={{ marginTop: 6 }}>
-                No hay médicos activos en el catálogo para "
-                {cita.nombre_especialidad}". Contacta a Developer para registrar
-                uno.
-              </p>
+              </select>
+            ) : sinMedicos ? (
+              <>
+                <div className="info-banner info-banner--warning" style={{ marginBottom: 8 }}>
+                  ⚠️ No hay médicos registrados en el catálogo para "{cita.nombre_especialidad}". Escribe el nombre manualmente.
+                </div>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="Ej: Dr. Juan Pérez"
+                  value={medicoManual}
+                  onChange={(e) => setMedicoManual(e.target.value)}
+                />
+              </>
+            ) : (
+              <select
+                className="form-select"
+                value={selectedMedico}
+                onChange={(e) => setSelectedMedico(e.target.value)}
+              >
+                <option value="">— Seleccione un médico —</option>
+                {medicos.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.nombre_completo}
+                  </option>
+                ))}
+              </select>
             )}
           </div>
 

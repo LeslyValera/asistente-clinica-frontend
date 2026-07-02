@@ -69,7 +69,15 @@ export default function CardCita({
       </div>
       <div className="cita-card__footer">
         <span className="cita-card__date">
-          <Clock size={14} /> Pendiente asignación
+          {cita.fecha_registro
+            ? new Date(cita.fecha_registro).toLocaleString("es-PE", {
+                day: "2-digit",
+                month: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true,
+              })
+            : "Pendiente asignación"}
         </span>
         <div style={{ display: "flex", gap: 6 }}>
           <button

@@ -309,7 +309,8 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
               </button>
             </div>
           )}
-          {(userRole === "SECRETARIA" || userRole === "DEVELOPER") && (
+          {(userRole === "SECRETARIA" || userRole === "DEVELOPER") &&
+            (section === "particulares" || section === "soat") && (
             <button
               className="btn btn--primary"
               onClick={() => setShowNuevaCita(true)}
@@ -380,74 +381,74 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
           )}
 
           {section === "soat" && (
-            <div className="table-wrapper">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>DNI</th>
-                    <th>Paciente</th>
-                    <th>Especialidad</th>
-                    <th>Tipo</th>
-                    <th>Aseguradora</th>
-                    <th>N° Póliza</th>
-                    <th>Llegada</th>
-                    <th>Acción</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredCitas.map((c, i) => (
-                    <tr key={c.id}>
-                      <td>
-                        <OrdenLlegada index={i} />
-                      </td>
-                      <td>{c.dni_paciente}</td>
-                      <td>
-                        <strong>
+            <div className="coord-list">
+              {filteredCitas.length === 0 ? (
+                <div className="empty-state--compact">
+                  <Shield size={28} />
+                  <p>No hay citas SOAT pendientes de coordinación.</p>
+                </div>
+              ) : (
+                filteredCitas.map((c, i) => (
+                  <div key={c.id} className="coord-row">
+                    <div className="coord-row__order">
+                      <span className="orden-badge">{i + 1}</span>
+                    </div>
+                    <div className="coord-row__info">
+                      <div className="coord-row__main">
+                        <span className="coord-row__name">
                           {c.nombres} {c.apellidos}
-                        </strong>
-                      </td>
-                      <td>{c.nombre_especialidad}</td>
-                      <td>{c.tipo_paciente}</td>
-                      <td>
-                        {c.compania_seguro || (
-                          <span className="text-muted">—</span>
+                        </span>
+                        <span className="coord-row__dni">DNI {c.dni_paciente}</span>
+                      </div>
+                      <div className="coord-row__details">
+                        <span className="coord-row__detail">
+                          <Stethoscope size={12} /> {c.nombre_especialidad}
+                        </span>
+                        {c.compania_seguro && (
+                          <span className="coord-row__detail">
+                            <Shield size={12} /> {c.compania_seguro}
+                          </span>
                         )}
-                      </td>
-                      <td>
-                        {c.placa_vehiculo || c.numero_poliza || (
-                          <span className="text-muted">—</span>
+                        {(c.placa_vehiculo || c.numero_poliza) && (
+                          <span className="coord-row__detail">
+                            🚗 {c.placa_vehiculo || c.numero_poliza}
+                          </span>
                         )}
-                      </td>
-                      <td className="cell-small">
-                        {formatOrden(c.fecha_registro)}
-                      </td>
-                      <td className="action-cell">
-                        <button
-                          className="action-btn"
-                          onClick={() => setActiveModalCita(c)}
-                        >
-                          Coordinar Médico
-                        </button>
-                        <button
-                          className="action-btn action-btn--edit"
-                          onClick={() => setActiveModalEditar(c)}
-                          title="Editar cita"
-                        >
-                          <Edit3 size={13} />
-                        </button>
-                        <button
-                          className="action-btn action-btn--danger"
-                          onClick={() => setActiveModalCancelar(c)}
-                          title="Cancelar cita"
-                        >
-                          <Trash2 size={13} />
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                        {c.fecha_orden_medica && (
+                          <span className="coord-row__detail">
+                            <Calendar size={12} /> Orden: {formatFecha(c.fecha_orden_medica)}
+                          </span>
+                        )}
+                        <span className="coord-row__detail">
+                          <Clock size={12} /> Llegada: {formatOrden(c.fecha_registro)}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="coord-row__actions">
+                      <button
+                        className="action-btn"
+                        onClick={() => setActiveModalCita(c)}
+                      >
+                        Coordinar Médico
+                      </button>
+                      <button
+                        className="action-btn action-btn--edit"
+                        onClick={() => setActiveModalEditar(c)}
+                        title="Editar cita"
+                      >
+                        <Edit3 size={13} />
+                      </button>
+                      <button
+                        className="action-btn action-btn--danger"
+                        onClick={() => setActiveModalCancelar(c)}
+                        title="Cancelar cita"
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           )}
 
