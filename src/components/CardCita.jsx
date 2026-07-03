@@ -71,6 +71,7 @@ export default function CardCita({
         <span className="cita-card__date">
           {cita.fecha_registro
             ? new Date(cita.fecha_registro).toLocaleString("es-PE", {
+                timeZone: "America/Lima",
                 day: "2-digit",
                 month: "2-digit",
                 hour: "2-digit",

@@ -28,11 +28,14 @@ import ModalNuevaCita from "../components/ModalNuevaCita";
 import ModalEditarCita from "../components/ModalEditarCita";
 import ModalCancelarCita from "../components/ModalCancelarCita";
 
+const TZ = "America/Lima";
+
 function formatFecha(fechaRaw) {
   if (!fechaRaw) return "—";
   const d = new Date(fechaRaw);
   if (isNaN(d)) return "—";
   return d.toLocaleDateString("es-PE", {
+    timeZone: TZ,
     weekday: "short",
     day: "2-digit",
     month: "short",
@@ -54,6 +57,7 @@ function formatOrden(fechaRegistro) {
   const d = new Date(fechaRegistro);
   if (isNaN(d)) return "";
   return d.toLocaleString("es-PE", {
+    timeZone: TZ,
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",
