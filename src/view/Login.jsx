@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Activity, Mail, Lock, LogIn, AlertCircle, Loader2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import PasswordInput from '../components/PasswordInput';
 
 export default function Login() {
   const { login } = useAuth();
@@ -54,9 +55,7 @@ export default function Login() {
 
           <div className="form-group">
             <label className="form-label"><Lock size={14} /> Contraseña</label>
-            <input
-              type="password"
-              className="form-input"
+            <PasswordInput
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="••••••••"

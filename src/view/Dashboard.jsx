@@ -18,6 +18,7 @@ import {
   X,
   Stethoscope,
   User,
+  Phone,
 } from "lucide-react";
 import { API } from "../js/api";
 import { CONFIG } from "../js/config";
@@ -403,6 +404,11 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
                           {c.nombres} {c.apellidos}
                         </span>
                         <span className="coord-row__dni">DNI {c.dni_paciente}</span>
+                        {c.telefono_paciente && (
+                          <span className="coord-row__dni">
+                            <Phone size={12} /> {c.telefono_paciente}
+                          </span>
+                        )}
                       </div>
                       <div className="coord-row__details">
                         <span className="coord-row__detail">

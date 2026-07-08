@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { API } from "../js/api";
+import PasswordInput from "../components/PasswordInput";
 import {
   Loader2,
   UserPlus,
@@ -19,6 +20,11 @@ const ROLES = [
   { value: "ADMINISTRACION", label: "Administración" },
   { value: "DUENO", label: "Dueño" },
 ];
+
+const NOMBRE_REGEX = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PASSWORD_REGEX =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$/;
 
 function formatFecha(f) {
   if (!f) return "—";
@@ -247,13 +253,33 @@ function ModalUsuario({ usuario, onClose, onSuccess }) {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const nombreError =
+    nombre.length > 0 && !NOMBRE_REGEX.test(nombre.trim())
+      ? "Ingresa un nombre válido (solo letras)."
+      : "";
+  const emailError =
+    email.length > 0 && !EMAIL_REGEX.test(email.trim())
+      ? "Ingresa un email con un formato válido (ej: nombre@dominio.com)."
+      : "";
+  const passwordError =
+    !esEditar && password.length > 0 && !PASSWORD_REGEX.test(password)
+      ? "Debe tener al menos 8 caracteres, con una mayúscula, una minúscula y un número."
+      : "";
+
+  const handleNombreChange = (e) => {
+    setNombre(e.target.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]/g, ""));
+  };
+
   const handleSubmit = async () => {
     if (!nombre.trim() || !email.trim()) {
       alert("Nombre y email son obligatorios.");
       return;
     }
-    if (!esEditar && password.length < 6) {
-      alert("La contraseña debe tener al menos 6 caracteres.");
+    if (!esEditar && !password) {
+      alert("La contraseña es obligatoria.");
+      return;
+    }
+    if (nombreError || emailError || passwordError) {
       return;
     }
 
@@ -311,21 +337,23 @@ function ModalUsuario({ usuario, onClose, onSuccess }) {
           <div className="form-group">
             <label className="form-label">Nombre Completo</label>
             <input
-              className="form-input"
+              className={`form-input${nombreError ? " form-input--error" : ""}`}
               value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
+              onChange={handleNombreChange}
               placeholder="Ej: María López Torres"
             />
+            {nombreError && <span className="form-error">{nombreError}</span>}
           </div>
           <div className="form-group">
             <label className="form-label">Email</label>
             <input
-              className="form-input"
+              className={`form-input${emailError ? " form-input--error" : ""}`}
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Ej: maria@clinicasantaana.pe"
             />
+            {emailError && <span className="form-error">{emailError}</span>}
           </div>
           <div className="form-group">
             <label className="form-label">Rol</label>
@@ -344,13 +372,15 @@ function ModalUsuario({ usuario, onClose, onSuccess }) {
           {!esEditar && (
             <div className="form-group">
               <label className="form-label">Contraseña</label>
-              <input
-                className="form-input"
-                type="password"
+              <PasswordInput
+                className={passwordError ? "form-input--error" : ""}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Mínimo 6 caracteres"
+                placeholder="Mín. 8 caracteres, mayúscula, minúscula y número"
               />
+              {passwordError && (
+                <span className="form-error">{passwordError}</span>
+              )}
             </div>
           )}
           {esEditar && (
@@ -379,7 +409,7 @@ function ModalUsuario({ usuario, onClose, onSuccess }) {
           <button
             className="btn btn--primary btn--confirm"
             onClick={handleSubmit}
-            disabled={submitting}
+            disabled={submitting || !!nombreError || !!emailError || !!passwordError}
           >
             <CheckCircle2 size={16} />
             {submitting
@@ -399,8 +429,10 @@ function ModalResetPassword({ usuario, onClose, onSuccess }) {
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async () => {
-    if (password.length < 6) {
-      alert("La contraseña debe tener al menos 6 caracteres.");
+    if (!PASSWORD_REGEX.test(password)) {
+      alert(
+        "La contraseña debe tener al menos 8 caracteres e incluir una mayúscula, una minúscula y un número.",
+      );
       return;
     }
     setSubmitting(true);
@@ -426,7 +458,7 @@ function ModalResetPassword({ usuario, onClose, onSuccess }) {
             <ShieldAlert size={20} />
           </div>
           <div>
-            <h2 className="modal__title">Resetear Contraseña</h2>
+            <h2 className="modal__title">Cambiar Contraseña</h2>
             <p className="modal__subtitle">
               {usuario.nombre_completo} ({usuario.email})
             </p>
@@ -438,12 +470,10 @@ function ModalResetPassword({ usuario, onClose, onSuccess }) {
         <div className="modal__body">
           <div className="form-group">
             <label className="form-label">Nueva Contraseña</label>
-            <input
-              className="form-input"
-              type="password"
+            <PasswordInput
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Mínimo 6 caracteres"
+              placeholder="Mín. 8 caracteres, mayúscula, minúscula y número"
             />
           </div>
         </div>

@@ -9,6 +9,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { API } from "../js/api";
+import PasswordInput from "../components/PasswordInput";
 
 export default function Perfil({ user, canChangePassword, isDeveloper }) {
   const [passwordActual, setPasswordActual] = useState("");
@@ -148,9 +149,7 @@ export default function Perfil({ user, canChangePassword, isDeveloper }) {
             {!modoReemplazar && (
               <div className="form-group">
                 <label className="form-label">Contraseña Actual</label>
-                <input
-                  className="form-input"
-                  type="password"
+                <PasswordInput
                   value={passwordActual}
                   onChange={(e) => setPasswordActual(e.target.value)}
                   placeholder="Tu contraseña actual"
@@ -173,9 +172,7 @@ export default function Perfil({ user, canChangePassword, isDeveloper }) {
 
             <div className="form-group">
               <label className="form-label">Nueva Contraseña</label>
-              <input
-                className="form-input"
-                type="password"
+              <PasswordInput
                 value={nuevaPassword}
                 onChange={(e) => setNuevaPassword(e.target.value)}
                 placeholder="Mínimo 6 caracteres"
@@ -183,9 +180,7 @@ export default function Perfil({ user, canChangePassword, isDeveloper }) {
             </div>
             <div className="form-group">
               <label className="form-label">Confirmar Nueva Contraseña</label>
-              <input
-                className="form-input"
-                type="password"
+              <PasswordInput
                 value={confirmarPassword}
                 onChange={(e) => setConfirmarPassword(e.target.value)}
                 placeholder="Repite la nueva contraseña"
