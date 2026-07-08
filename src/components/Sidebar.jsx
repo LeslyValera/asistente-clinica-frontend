@@ -6,7 +6,6 @@ import {
   CalendarClock,
   BadgeCheck,
   Archive,
-  RefreshCw,
   Headphones,
   CreditCard,
   FileCheck2,
@@ -16,7 +15,7 @@ import {
   User,
   MessageSquare,
 } from "lucide-react";
-import logoClinica from "../assets/images/clinica fatima logo.png";
+import logoClinica from "../assets/images/LOGO_CLINICA_FATIMA.png";
 
 export default function Sidebar({
   currentSection,
@@ -30,13 +29,15 @@ export default function Sidebar({
 
   return (
     <aside className={`sidebar ${isOpen ? "open" : ""}`} id="sidebar">
-      <div className="sidebar__brand">
+      <button
+        type="button"
+        className="sidebar__brand"
+        onClick={onRefreshAll}
+        title="Actualizar todo"
+      >
         <img src={logoClinica} alt="Logo Clínica" className="sidebar__logo" />
-        <div className="sidebar__brand-text">
-          <span className="brand-name">Clínica Santa Ana</span>
-          <span className="brand-sub">Sistema de Admisión</span>
-        </div>
-      </div>
+        <span className="brand-sub">Sistema de Admisión</span>
+      </button>
 
       <nav className="sidebar__nav">
         {rol === "SECRETARIA" && (
@@ -193,13 +194,6 @@ export default function Sidebar({
           current={currentSection}
           onClick={onNavigate}
         />
-
-        <button className="nav-item" onClick={onRefreshAll}>
-          <span className="nav-item__icon">
-            <RefreshCw size={18} />
-          </span>
-          <span className="nav-item__text">Actualizar Todo</span>
-        </button>
       </nav>
 
       <div className="sidebar__footer">

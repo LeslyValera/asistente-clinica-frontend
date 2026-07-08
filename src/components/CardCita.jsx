@@ -3,6 +3,7 @@ import {
   User,
   Shield,
   CreditCard,
+  Phone,
   Stethoscope,
   Sun,
   Moon,
@@ -43,6 +44,11 @@ export default function CardCita({
           <p className="cita-card__patient-dni">
             <CreditCard size={14} /> DNI: {cita.dni_paciente || "—"}
           </p>
+          {cita.telefono_paciente && (
+            <p className="cita-card__patient-dni">
+              <Phone size={14} /> {cita.telefono_paciente}
+            </p>
+          )}
         </div>
         <div className="cita-card__details">
           <div className="detail-item">
