@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Search,
   RefreshCw,
@@ -137,11 +137,13 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCitas([]);
     setFiltroTipo("todos");
     setFiltroFechaInput("");
     setOrdenHora("asc");
     fetchCitas();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section]);
 
   const handleCoordinar = async (id, payload) => {

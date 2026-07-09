@@ -1,4 +1,3 @@
-import React from "react";
 import {
   User,
   Shield,
@@ -7,7 +6,6 @@ import {
   Stethoscope,
   Sun,
   Moon,
-  Clock,
   UserPlus,
   Edit3,
   Trash2,

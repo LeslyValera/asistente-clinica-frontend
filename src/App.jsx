@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import Login from "./view/Login";
 import Sidebar from "./components/Sidebar";
@@ -79,11 +79,13 @@ function AppContent() {
     if (!user) return;
     const defaultSec = DEFAULT_SECTIONS[user.rol] || "particulares";
     if (section === "particulares" && defaultSec !== "particulares") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSection(defaultSec);
     }
     verificarConexion();
     const t = setInterval(verificarConexion, 15000);
     return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   if (loading) {

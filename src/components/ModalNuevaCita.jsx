@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   X,
   CalendarPlus,
@@ -67,7 +67,6 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
   const [submitting, setSubmitting] = useState(false);
 
   const docConfig = TIPOS_DOC.find((d) => d.value === tipoDoc);
-  const esExtranjero = tipoDoc !== "DNI";
   const requiereDatosManuales = paciente?.requiereDatosManuales || false;
 
   useEffect(() => {

@@ -23,7 +23,9 @@ export const API = {
       try {
         const errBody = await response.json();
         msg = errBody.error || errBody.message || msg;
-      } catch (_) {}
+      } catch {
+        // cuerpo de error no es JSON; se mantiene el mensaje por defecto
+      }
       throw new Error(msg);
     }
 
@@ -172,7 +174,7 @@ export const API = {
     try {
       await fetch(`${CONFIG.BASE_URL}/health`, { method: 'GET', signal: AbortSignal.timeout(4000) });
       return true;
-    } catch (_) {
+    } catch {
       return false;
     }
   },

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Menu, UserCircle2, LogOut } from 'lucide-react';
 
 export default function Topbar({ title, icon: Icon, isOnline, user, onToggleMenu, onLogout, onPerfilClick }) {

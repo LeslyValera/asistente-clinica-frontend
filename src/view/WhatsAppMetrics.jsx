@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { API } from '../js/api';
 import {
   MessageSquare, Phone, Clock, ArrowDownCircle, ArrowUpCircle,
@@ -26,7 +26,10 @@ export default function WhatsAppMetrics() {
     }
   };
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchData();
+  }, []);
 
   if (loading) {
     return (

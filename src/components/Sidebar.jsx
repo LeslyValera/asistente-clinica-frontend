@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Activity,
   CalendarCheck,
@@ -29,15 +28,21 @@ export default function Sidebar({
 
   return (
     <aside className={`sidebar ${isOpen ? "open" : ""}`} id="sidebar">
-      <button
-        type="button"
-        className="sidebar__brand"
-        onClick={onRefreshAll}
-        title="Actualizar todo"
-      >
-        <img src={logoClinica} alt="Logo Clínica" className="sidebar__logo" />
-        <span className="brand-sub">Sistema de Admisión</span>
-      </button>
+      <div className="sidebar__brand-wrap">
+        <button
+          type="button"
+          className="sidebar__brand"
+          onClick={onRefreshAll}
+          title="Actualizar todo"
+        >
+          <img
+            src={logoClinica}
+            alt="Logo Clínica"
+            className="sidebar__logo"
+          />
+          <span className="brand-sub">Sistema de Admisión</span>
+        </button>
+      </div>
 
       <nav className="sidebar__nav">
         {rol === "SECRETARIA" && (

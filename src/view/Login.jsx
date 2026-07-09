@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Activity, Mail, Lock, LogIn, AlertCircle, Loader2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import PasswordInput from '../components/PasswordInput';
@@ -28,7 +28,7 @@ export default function Login() {
       <div className="login-card">
         <div className="login-card__brand">
           <div className="login-card__brand-icon"><Activity size={28} /></div>
-          <h1>Santa Ana</h1>
+          <h1>Clínica Fátima</h1>
           <p>Panel Administrativo · Sistema de Admisión Inteligente</p>
         </div>
 
@@ -71,7 +71,7 @@ export default function Login() {
         </form>
 
         <p className="login-card__footer">
-          Fase de pruebas
+          Inicia sesión con la credenciales autorizadas
         </p>
       </div>
     </div>

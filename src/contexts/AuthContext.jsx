@@ -1,4 +1,4 @@
-import React, {
+import {
   createContext,
   useContext,
   useState,
@@ -13,22 +13,15 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [accessToken, setAccessToken] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() =>
+    Boolean(localStorage.getItem("accessToken")),
+  );
 
   useEffect(() => {
     API.setAuthToken(accessToken);
   }, [accessToken]);
 
-  useEffect(() => {
-    const tokenGuardado = localStorage.getItem("accessToken");
-    if (tokenGuardado) {
-      restaurarSesion(tokenGuardado).finally(() => setLoading(false));
-    } else {
-      setLoading(false);
-    }
-  }, []);
-
-  const restaurarSesion = async (token) => {
+  const restaurarSesion = useCallback(async (token) => {
     try {
       API.setAuthToken(token);
       const res = await fetch(`${CONFIG.BASE_URL}/api/auth/me`, {
@@ -39,12 +32,20 @@ export function AuthProvider({ children }) {
       const data = await res.json();
       setUser(data.user);
       setAccessToken(token);
-    } catch (err) {
+    } catch {
       localStorage.removeItem("accessToken");
       setUser(null);
       setAccessToken(null);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    const tokenGuardado = localStorage.getItem("accessToken");
+    if (tokenGuardado) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      restaurarSesion(tokenGuardado).finally(() => setLoading(false));
+    }
+  }, [restaurarSesion]);
 
   const login = async (email, password) => {
     const res = await fetch(`${CONFIG.BASE_URL}/api/auth/login`, {
@@ -79,6 +80,7 @@ export function AuthProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth debe usarse dentro de <AuthProvider>");

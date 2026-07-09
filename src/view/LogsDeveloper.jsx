@@ -1,23 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { API } from "../js/api";
 import { Loader2, Search, RefreshCw, Filter } from "lucide-react";
-
-const TIPOS_EVENTO = [
-  "REGISTRO_CITA_MANUAL",
-  "COORDINAR_CITA",
-  "ELEGIR_CANAL_PAGO",
-  "APROBAR_CARTA_SEGURO",
-  "PAGO_PRESENCIAL_CONFIRMADO",
-  "PAGO_DIGITAL_CONFIRMADO",
-  "MARCAR_CONFIRMADA",
-  "MARCAR_NO_ASISTIO",
-  "EDITAR_CITA",
-  "ELIMINAR_CITA",
-  "REGENERAR_LINK_PAGO",
-  "PAGO_EXPIRADO",
-  "REGISTRO_CITA_FALLIDO",
-  "REGISTRO_CITA_MANUAL_FALLIDO",
-];
 
 function formatFechaLog(fecha) {
   if (!fecha) return "—";
@@ -80,6 +63,7 @@ export default function LogsDeveloper() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchLogs();
   }, []);
 

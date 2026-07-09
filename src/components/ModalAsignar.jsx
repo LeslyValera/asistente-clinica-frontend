@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   X,
   UserCheck,
@@ -31,9 +31,11 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
   const esSeguro =
     cita.tipo_paciente === "Seguro SOAT";
 
-  const ahoraISO = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 16);
+  const [ahoraISO] = useState(() =>
+    new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 16),
+  );
 
   useEffect(() => {
     API.getMedicos(cita.nombre_especialidad)

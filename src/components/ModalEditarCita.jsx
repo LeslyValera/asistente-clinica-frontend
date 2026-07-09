@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   X,
   Edit3,
@@ -30,9 +30,11 @@ export default function ModalEditarCita({ cita, onClose, onConfirm }) {
   const [observaciones, setObservaciones] = useState(cita.observaciones || "");
   const [submitting, setSubmitting] = useState(false);
 
-  const ahoraISO = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 16);
+  const [ahoraISO] = useState(() =>
+    new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 16),
+  );
 
   useEffect(() => {
     API.getMedicos(cita.nombre_especialidad)
