@@ -254,9 +254,9 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
 
   const titulosPorSeccion = {
     particulares: "Solicitudes Particulares — Pendientes de Coordinación",
-    soat: "Pacientes con Seguro — Pendientes de Coordinación (Secretaria)",
+    soat: "Pacientes con Seguro — Pendientes de Coordinación",
     aprobacion_cartas:
-      "Cartas de Garantía — Pendientes de Aprobación (Administración)",
+      "Cartas de Garantía — Pendientes de Aprobación",
     pendiente_pago: "Citas Esperando Pago Digital del Paciente",
     pago_expirado: "Citas con Pago Vencido — Requieren Acción",
     coordinadas: "Citas Coordinadas y Listas para Atención",
@@ -272,8 +272,7 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
             {titulosPorSeccion[section] || "Gestión de Citas"}
           </h2>
           <p className="section-subtitle">
-            Sincronizado en tiempo real con la Base de Datos Relacional de la
-            clínica.
+            Sincronizado en tiempo real
           </p>
         </div>
         <div className="section-header__actions">
@@ -392,7 +391,7 @@ export default function Dashboard({ section, onUpdateBadges, userRole }) {
               {filteredCitas.length === 0 ? (
                 <div className="empty-state--compact">
                   <Shield size={28} />
-                  <p>No hay citas SOAT pendientes de coordinación.</p>
+                  <p>No hay citas SOAT pendientes para coordinación.</p>
                 </div>
               ) : (
                 filteredCitas.map((c, i) => (
