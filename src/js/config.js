@@ -1,7 +1,7 @@
 export const CONFIG = {
   BASE_URL:
     import.meta.env.VITE_API_URL ||
-    "https://backend-clinica-santa-ana.onrender.com",
+    "https://backend-santa-ana.onrender.com",
 
   ENDPOINTS: {
     CITAS: "/api/citas",
