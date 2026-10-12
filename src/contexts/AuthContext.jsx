@@ -5,8 +5,8 @@ import {
   useEffect,
   useCallback,
 } from "react";
-import { CONFIG } from "../js/config";
-import { API } from "../js/api";
+import { CONFIG } from "../config/api.config";
+import { setAuthToken, setOnSesionInvalida } from "../services/http-client";
 
 const AuthContext = createContext(null);
 
@@ -18,12 +18,12 @@ export function AuthProvider({ children }) {
   );
 
   useEffect(() => {
-    API.setAuthToken(accessToken);
+    setAuthToken(accessToken);
   }, [accessToken]);
 
   const restaurarSesion = useCallback(async (token) => {
     try {
-      API.setAuthToken(token);
+      setAuthToken(token);
       const res = await fetch(`${CONFIG.BASE_URL}/api/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -42,7 +42,6 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const tokenGuardado = localStorage.getItem("accessToken");
     if (tokenGuardado) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       restaurarSesion(tokenGuardado).finally(() => setLoading(false));
     }
   }, [restaurarSesion]);
@@ -60,18 +59,25 @@ export function AuthProvider({ children }) {
       throw new Error(data.error || "Error al iniciar sesión.");
     }
 
-    setUser(data.user);
-    setAccessToken(data.accessToken);
+    setAuthToken(data.accessToken);
     localStorage.setItem("accessToken", data.accessToken);
+    setAccessToken(data.accessToken);
+    setUser(data.user);
 
     return data.user;
   };
 
   const logout = useCallback(() => {
+    setAuthToken(null);
     localStorage.removeItem("accessToken");
     setUser(null);
     setAccessToken(null);
   }, []);
+
+  useEffect(() => {
+    setOnSesionInvalida(logout);
+    return () => setOnSesionInvalida(null);
+  }, [logout]);
 
   return (
     <AuthContext.Provider value={{ user, accessToken, loading, login, logout }}>
@@ -80,7 +86,6 @@ export function AuthProvider({ children }) {
   );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth debe usarse dentro de <AuthProvider>");
