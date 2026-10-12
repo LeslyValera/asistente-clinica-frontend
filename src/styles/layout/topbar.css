@@ -1,0 +1,153 @@
+.topbar {
+  height: var(--topbar-height);
+  background: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 16px;
+}
+
+.topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  padding: 6px;
+  color: var(--text-dark);
+  border-radius: 6px;
+}
+
+.btn-hamburger svg {
+  width: 22px;
+  height: 22px;
+}
+
+.topbar__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar__title svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary-action);
+}
+
+.topbar__title h1 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--primary-action);
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.topbar__status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  color: var(--text-dark);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--light-gray);
+  transition: background 0.4s;
+}
+
+.status-dot.online {
+  background: var(--success-float);
+  box-shadow: 0 0 0 3px rgba(76, 195, 112, 0.2);
+}
+
+.status-dot.offline {
+  background: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-action-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-action);
+}
+
+.user-avatar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.user-name {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.user-role {
+  display: block;
+  font-size: 0.67rem;
+  color: rgba(73, 72, 72, 0.55);
+}
+
+.btn-logout {
+  background: transparent;
+  border: none;
+  color: rgba(73, 72, 72, 0.4);
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    color var(--transition);
+  display: flex;
+  align-items: center;
+}
+
+.btn-logout:hover {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+@media (max-width: 900px) {
+  .btn-hamburger {
+    display: flex;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar__user .user-info {
+    display: none;
+  }
+}

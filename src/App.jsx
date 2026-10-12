@@ -1,57 +1,28 @@
 import { useState, useEffect } from "react";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
-import Login from "./view/Login";
-import Sidebar from "./components/Sidebar";
-import Topbar from "./components/Topbar";
-import Dashboard from "./view/Dashboard";
-import Reportes from "./view/Reportes";
-import LogsDeveloper from "./view/LogsDeveloper";
-import GestionUsuarios from "./view/GestionUsuarios";
-import Perfil from "./view/Perfil";
-import WhatsAppMetrics from "./view/WhatsAppMetrics";
-import { API } from "./js/api";
+import LoginPage from "./pages/LoginPage";
+import Sidebar from "./components/layout/Sidebar";
+import Topbar from "./components/layout/Topbar";
+import AppointmentsPage from "./pages/appointments/AppointmentsPage";
+import ReportsPage from "./pages/ReportsPage";
+import AuditLogPage from "./pages/AuditLogPage";
+import UserManagementPage from "./pages/UserManagementPage";
+import ProfilePage from "./pages/ProfilePage";
+import WhatsAppMetricsPage from "./pages/WhatsAppMetricsPage";
+import SessionLogPage from "./pages/SessionLogPage";
+import OwnerLogPage from "./pages/owner-log/OwnerLogPage";
+import PrivacyNoticePage from "./pages/PrivacyNoticePage";
+import PendingRequestsPage from "./pages/PendingRequestsPage";
+import DoctorsPage from "./pages/doctors/DoctorsPage";
+import { verificarConexion as comprobarConexion } from "./services/http-client";
+import { pendingRequestsApi } from "./services/pending-requests.api";
+import { reassignmentApi } from "./services/reassignment.api";
 import {
-  CalendarCheck,
-  ShieldCheck,
-  CalendarClock,
-  BadgeCheck,
-  Archive,
-  Activity,
-  CreditCard,
-  FileCheck2,
-  Loader2,
-  Users,
-  AlertTriangle,
-  User,
-  MessageSquare,
-  Terminal,
-} from "lucide-react";
-
-const DEFAULT_SECTIONS = {
-  SECRETARIA: "particulares",
-  ADMINISTRACION: "aprobacion_cartas",
-  DUENO: "reportes",
-  DEVELOPER: "reportes",
-};
-
-const SECCIONES_META = {
-  particulares: { titulo: "Particular: Coordinar", icono: CalendarCheck },
-  soat: { titulo: "Seguro: Coordinar Médico y Fecha", icono: ShieldCheck },
-  aprobacion_cartas: {
-    titulo: "Aprobación de Cartas de Garantía",
-    icono: FileCheck2,
-  },
-  pendiente_pago: { titulo: "Pendiente Pago", icono: CreditCard },
-  pago_expirado: { titulo: "Pagos Vencidos", icono: AlertTriangle },
-  coordinadas: { titulo: "Citas Coordinadas", icono: CalendarClock },
-  confirmadas: { titulo: "Citas Confirmadas", icono: BadgeCheck },
-  historial: { titulo: "Historial Clínico", icono: Archive },
-  reportes: { titulo: "Métricas Gerenciales", icono: Activity },
-  whatsapp: { titulo: "Métricas de WhatsApp", icono: MessageSquare },
-  logs: { titulo: "Logs de Auditoría", icono: Terminal },
-  usuarios: { titulo: "Gestión de Usuarios", icono: Users },
-  perfil: { titulo: "Mi Perfil", icono: User },
-};
+  SECCIONES,
+  puedeVerSeccion as rolPuedeVer,
+  seccionInicial,
+} from "./config/navigation";
+import { Activity, Loader2 } from "lucide-react";
 
 function AppContent() {
   const { user, loading, logout } = useAuth();
@@ -68,24 +39,40 @@ function AppContent() {
     pago_expirado: 0,
     coordinadas: 0,
     confirmadas: 0,
+    medicos: 0,
+    solicitudes: 0,
   });
 
   const verificarConexion = () => {
-    API.verificarConexion().then((s) => setIsOnline(s));
+    comprobarConexion().then((s) => setIsOnline(s));
     setLastUpdate(new Date().toLocaleTimeString("es-PE"));
   };
 
   useEffect(() => {
     if (!user) return;
-    const defaultSec = DEFAULT_SECTIONS[user.rol] || "particulares";
+    const defaultSec = seccionInicial(user.rol);
     if (section === "particulares" && defaultSec !== "particulares") {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSection(defaultSec);
+    }
+    if (user.rol === "SECRETARIA") {
+      reassignmentApi
+        .getPendientesReasignacion()
+        .then((p) => setBadges((prev) => ({ ...prev, medicos: p.length })))
+        .catch(() => {});
+      pendingRequestsApi
+        .getSolicitudesPendientes()
+        .then((r) =>
+          setBadges((prev) => ({
+            ...prev,
+            solicitudes: r.solicitudes.filter((s) => s.estado === "PENDIENTE")
+              .length,
+          })),
+        )
+        .catch(() => {});
     }
     verificarConexion();
     const t = setInterval(verificarConexion, 15000);
     return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   if (loading) {
@@ -98,7 +85,7 @@ function AppContent() {
   }
 
   if (!user) {
-    return <Login />;
+    return <LoginPage />;
   }
 
   const handleUpdateBadge = (sec, count) =>
@@ -111,19 +98,48 @@ function AppContent() {
 
   const canChangeOwnPassword = user.rol === "DEVELOPER" || user.rol === "DUENO";
 
+  const puedeVerSeccion = (sec) => rolPuedeVer(sec, user.rol);
+
+  const navegar = (sec) => {
+    setSection(puedeVerSeccion(sec) ? sec : seccionInicial(user.rol));
+  };
+
+  const seccionActiva = puedeVerSeccion(section)
+    ? section
+    : seccionInicial(user.rol);
+
   const renderContent = () => {
-    switch (section) {
+    switch (seccionActiva) {
+      case "medicos":
+        return (
+          <DoctorsPage
+            userRole={user.rol}
+            onPendientesChange={(n) => handleUpdateBadge("medicos", n)}
+          />
+        );
       case "reportes":
-        return <Reportes />;
+        return <ReportsPage />;
       case "whatsapp":
-        return <WhatsAppMetrics />;
+        return <WhatsAppMetricsPage />;
+      case "sesiones":
+        return <SessionLogPage />;
+      case "bitacora":
+        return <OwnerLogPage onNavigate={navegar} />;
+      case "privacidad":
+        return <PrivacyNoticePage />;
+      case "solicitudes":
+        return (
+          <PendingRequestsPage
+            onPendientesChange={(n) => handleUpdateBadge("solicitudes", n)}
+          />
+        );
       case "logs":
-        return <LogsDeveloper />;
+        return <AuditLogPage />;
       case "usuarios":
-        return <GestionUsuarios />;
+        return <UserManagementPage />;
       case "perfil":
         return (
-          <Perfil
+          <ProfilePage
             user={{ name: user.nombre, role: user.rol, email: user.email }}
             canChangePassword={canChangeOwnPassword}
             isDeveloper={user.rol === "DEVELOPER"}
@@ -131,8 +147,8 @@ function AppContent() {
         );
       default:
         return (
-          <Dashboard
-            section={section}
+          <AppointmentsPage
+            section={seccionActiva}
             onUpdateBadges={handleUpdateBadge}
             userRole={user.rol}
           />
@@ -140,7 +156,10 @@ function AppContent() {
     }
   };
 
-  const meta = SECCIONES_META[section] || { titulo: section, icono: Activity };
+  const meta = SECCIONES[seccionActiva] || {
+    titulo: seccionActiva,
+    icono: Activity,
+  };
 
   return (
     <div className="app-layout">
@@ -152,9 +171,9 @@ function AppContent() {
       )}
 
       <Sidebar
-        currentSection={section}
+        currentSection={seccionActiva}
         onNavigate={(sec) => {
-          setSection(sec);
+          navegar(sec);
           setIsSidebarOpen(false);
         }}
         badges={badges}

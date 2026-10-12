@@ -1,0 +1,35 @@
+.hidden {
+  display: none !important;
+}
+
+.active-section {
+  display: flex;
+}
+
+.icon-spin {
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+.text-muted {
+  color: rgba(73, 72, 72, 0.4);
+  font-style: italic;
+  font-size: 0.78rem;
+}
+
+.texto-secundario {
+  font-size: 0.75rem;
+  color: rgba(73, 72, 72, 0.6);
+}
+
+.num-mono {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.num-mono small {
+  display: block;
+  color: rgba(73, 72, 72, 0.55);
+  font-size: 0.7rem;
+}

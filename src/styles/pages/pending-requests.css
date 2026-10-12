@@ -1,0 +1,39 @@
+.solicitudes-demanda {
+  margin-bottom: 1rem;
+}
+
+.solicitudes-demanda .chart-title {
+  margin-bottom: 0.6rem;
+}
+
+.solicitudes-demanda .chip {
+  cursor: default;
+}
+
+.solicitud-nota {
+  max-width: 280px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.aviso-paciente {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--border-radius-sm);
+  background: var(--primary-action-light);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.aviso-paciente input {
+  margin-top: 3px;
+}
+
+.aviso-paciente > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

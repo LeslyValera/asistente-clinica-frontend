@@ -1,0 +1,54 @@
+.sesiones-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.sesiones-filtros .form-select {
+  max-width: 200px;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+}
+
+.abandono-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.abandono-item {
+  display: grid;
+  grid-template-columns: minmax(140px, 260px) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+}
+
+.abandono-item__bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--footer-bg);
+  overflow: hidden;
+}
+
+.abandono-item__bar span {
+  display: block;
+  height: 100%;
+  background: #d68910;
+  border-radius: 99px;
+}
+
+@media (max-width: 520px) {
+  .abandono-item {
+    grid-template-columns: 1fr auto;
+  }
+  .abandono-item__bar {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

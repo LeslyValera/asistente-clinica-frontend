@@ -1,0 +1,27 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--white);
+  color: var(--text-dark);
+  border: 1px solid var(--light-gray);
+  border-radius: 99px;
+  padding: 5px 12px;
+  transition: all var(--transition);
+}
+
+.chip:hover {
+  border-color: var(--primary-action);
+}
+
+.chip--activo {
+  background: var(--primary-action);
+  border-color: var(--primary-action);
+  color: var(--white);
+}

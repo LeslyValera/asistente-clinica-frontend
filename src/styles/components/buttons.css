@@ -1,0 +1,158 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    transform 0.1s,
+    box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.btn--primary {
+  background: var(--primary-action);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(3, 140, 157, 0.25);
+}
+
+.btn--primary:hover {
+  background: var(--primary-action-hover);
+  box-shadow: 0 4px 14px rgba(3, 140, 157, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-dark);
+  border: 1.5px solid var(--light-gray);
+}
+
+.btn--ghost:hover {
+  background: var(--footer-bg);
+}
+
+.btn--danger {
+  background: #e74c3c;
+  color: var(--white);
+}
+
+.btn--danger:hover {
+  background: #c0392b;
+}
+
+.btn--sm {
+  padding: 6px 12px;
+  font-size: 0.77rem;
+}
+
+.btn--confirm {
+  padding: 11px 22px;
+}
+
+.btn--icon-only {
+  padding: 6px 8px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: none;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    transform 0.1s;
+  white-space: nowrap;
+  background: var(--primary-action);
+  color: var(--white);
+}
+
+.action-btn:hover {
+  background: var(--primary-action-hover);
+  transform: translateY(-1px);
+}
+
+.action-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.action-btn--soat {
+  background: var(--success-float);
+}
+
+.action-btn--soat:hover {
+  background: rgb(55, 165, 90);
+}
+
+.action-btn--confirm {
+  background: var(--primary-action);
+  color: var(--white);
+}
+
+.action-btn--confirm:hover {
+  background: var(--primary-action-hover);
+  transform: translateY(-1px);
+}
+
+.action-btn--edit {
+  background: rgba(3, 140, 157, 0.1);
+  color: var(--primary-action);
+}
+
+.action-btn--edit:hover {
+  background: var(--primary-action);
+  color: var(--white);
+}
+
+.action-btn--delete {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+.action-btn--delete:hover {
+  background: #e74c3c;
+  color: var(--white);
+}
+
+.action-btn--danger {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+.action-btn--danger:hover {
+  background: #e74c3c;
+  color: var(--white);
+}
+
+.action-btn--edit {
+  background: rgba(52, 152, 219, 0.1);
+  color: #2980b9;
+}
+
+.action-btn--edit:hover {
+  background: #2980b9;
+  color: var(--white);
+}

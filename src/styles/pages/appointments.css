@@ -1,0 +1,447 @@
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.cita-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+  border: 1px solid rgba(221, 221, 221, 0.6);
+}
+
+.cita-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.cita-card__header {
+  background: var(--primary-action);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cita-card__type-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.cita-card__type-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.cita-card__status {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.12);
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+
+.cita-card__body {
+  padding: 18px 18px 14px;
+}
+
+.cita-card__patient {
+  margin-bottom: 14px;
+}
+
+.cita-card__patient-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 2px;
+}
+
+.cita-card__patient-dni {
+  font-size: 0.75rem;
+  color: rgba(73, 72, 72, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cita-card__patient-dni svg {
+  width: 12px;
+  height: 12px;
+}
+
+.cita-card__details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(73, 72, 72, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.detail-label svg {
+  width: 11px;
+  height: 11px;
+}
+
+.detail-value {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.cita-card__footer {
+  border-top: 1px solid var(--light-gray);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cita-card__date {
+  font-size: 0.72rem;
+  color: rgba(73, 72, 72, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cita-card__date svg {
+  width: 12px;
+  height: 12px;
+}
+
+.pref-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.pref-chip--manana {
+  background: rgba(255, 193, 7, 0.12);
+  color: #b8860b;
+}
+
+.pref-chip--tarde {
+  background: rgba(50, 182, 217, 0.12);
+  color: var(--primary-action);
+}
+
+.pref-chip svg {
+  width: 12px;
+  height: 12px;
+}
+
+.type-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.type-chip--particular {
+  background: var(--primary-action-light);
+  color: var(--primary-action);
+}
+
+.type-chip--soat {
+  background: rgba(76, 195, 112, 0.12);
+  color: rgb(45, 150, 80);
+}
+
+.pago-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+
+.pago-badge--si {
+  background: rgba(76, 195, 112, 0.12);
+  color: rgb(45, 150, 80);
+}
+
+.pago-badge--no {
+  background: rgba(243, 156, 18, 0.12);
+  color: #d68910;
+}
+
+.pago-badge--seguro {
+  background: rgba(52, 152, 219, 0.12);
+  color: #2471a3;
+}
+
+.orden-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary-action);
+  background: rgba(3, 140, 157, 0.08);
+  border-radius: 6px;
+  padding: 0 6px;
+  letter-spacing: 0.02em;
+}
+
+.orden-badge--card {
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+.group-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary, #333);
+  margin: 1rem 0 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--border-light, #e5e5e5);
+}
+
+.group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: var(--primary-action, #0a8d6e);
+  color: #fff;
+  border-radius: 99px;
+  padding: 0 6px;
+}
+
+.coord-tabs {
+  display: flex;
+  gap: 0;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid rgba(221, 221, 221, 0.6);
+}
+
+.coord-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.coord-tab:hover {
+  background: rgba(3, 140, 157, 0.04);
+}
+
+.coord-tab--active {
+  color: var(--primary-action);
+  background: rgba(3, 140, 157, 0.06);
+}
+
+.coord-tab--active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 3px;
+  background: var(--primary-action);
+  border-radius: 3px 3px 0 0;
+}
+
+.coord-tab__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(3, 140, 157, 0.1);
+  color: var(--primary-action);
+}
+
+.coord-tab--active .coord-tab__count {
+  background: var(--primary-action);
+  color: var(--white);
+}
+
+.coord-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coord-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(221, 221, 221, 0.5);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.coord-row:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.coord-row__order {
+  flex-shrink: 0;
+}
+
+.coord-row__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.coord-row__main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.coord-row__name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.coord-row__dni {
+  font-size: 0.72rem;
+  color: rgba(73, 72, 72, 0.5);
+}
+
+.coord-row__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.coord-row__detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: rgba(73, 72, 72, 0.7);
+}
+
+.coord-row__detail svg {
+  color: var(--primary-action);
+  opacity: 0.6;
+}
+
+.coord-row__hora {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.coord-row__badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.coord-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  .coord-row {
+    flex-wrap: wrap;
+  }
+
+  .coord-row__badges {
+    flex-direction: row;
+  }
+
+  .coord-row__actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top: 1px solid rgba(221, 221, 221, 0.4);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cita-card__details {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,98 @@
+.perfil-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 0;
+}
+
+.perfil-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: rgba(73, 72, 72, 0.6);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+
+.perfil-tab:hover {
+  color: var(--primary-action);
+}
+
+.perfil-tab--active {
+  color: var(--primary-action);
+  border-bottom-color: var(--primary-action);
+  font-weight: 600;
+}
+
+.perfil-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .perfil-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.perfil-card {
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.perfil-card__avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(3, 140, 157, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-action);
+  align-self: center;
+}
+
+.perfil-card__name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+.perfil-card__details {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.perfil-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(73, 72, 72, 0.7);
+  font-size: 0.85rem;
+}
+
+.perfil-card__section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: var(--text-primary);
+}

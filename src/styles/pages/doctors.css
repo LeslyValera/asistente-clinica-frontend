@@ -1,0 +1,46 @@
+.medicos-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.medicos-toolbar .form-select {
+  width: auto;
+  min-width: 180px;
+}
+
+.medicos-section {
+  margin-top: 1.75rem;
+}
+
+.medicos-section:first-of-type {
+  margin-top: 1rem;
+}
+
+.medicos-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 0.75rem;
+}
+
+.medicos-section__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+@media (max-width: 640px) {
+  .medicos-toolbar .form-select,
+  .medicos-toolbar .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,29 @@
+:root {
+  --bg-dark: rgb(33, 37, 41);
+  --primary-accent: rgb(50, 182, 217);
+  --primary-action: rgb(3, 140, 157);
+  --icon-bg: rgb(37, 155, 159);
+  --success-float: rgb(76, 195, 112);
+  --text-dark: rgb(73, 72, 72);
+  --black: rgb(0, 0, 0);
+  --input-bg: rgb(31, 31, 31);
+  --modal-controls: rgb(50, 50, 50);
+  --light-gray: rgb(221, 221, 221);
+  --footer-bg: rgb(238, 238, 238);
+  --white: rgb(255, 255, 255);
+
+  --primary-action-hover: rgb(2, 115, 130);
+  --primary-action-light: rgba(3, 140, 157, 0.1);
+  --primary-action-mid: rgba(3, 140, 157, 0.2);
+  --card-bg: var(--white);
+  --page-bg: #f4f6f8;
+  --sidebar-width: 260px;
+  --topbar-height: 64px;
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.22);
+  --transition: 0.22s ease;
+
+  --font: "Poppins", sans-serif;
+}

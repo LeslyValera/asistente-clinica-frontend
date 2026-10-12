@@ -1,0 +1,108 @@
+.filter-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-glass, #f0f0f0);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary, #666);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-tab:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.filter-tab--active {
+  background: #fff;
+  color: var(--primary-action, #0a8d6e);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-date-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  color: var(--text-dark);
+}
+
+.filter-date-picker svg {
+  color: var(--primary-action);
+  flex-shrink: 0;
+}
+
+.filter-date-input {
+  border: none;
+  outline: none;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  color: var(--text-dark);
+  background: transparent;
+  width: 130px;
+  cursor: pointer;
+}
+
+.filter-date-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text-dark);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.filtro-rango {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filtro-rango__campos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-date-label {
+  font-weight: 600;
+  color: rgba(73, 72, 72, 0.7);
+}
+
+.filter-date-picker--error {
+  border-color: #e74c3c;
+}
+
+.filter-date-clear:hover {
+  background: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+}
