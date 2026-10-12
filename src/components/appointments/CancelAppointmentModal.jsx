@@ -10,7 +10,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 
-export default function ModalCancelarCita({ cita, onClose, onConfirm }) {
+export default function CancelAppointmentModal({ cita, onClose, onConfirm }) {
   const [motivo, setMotivo] = useState("");
   const [submitting, setSubmitting] = useState(false);
 

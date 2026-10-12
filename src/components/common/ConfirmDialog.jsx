@@ -7,6 +7,9 @@ export default function ConfirmDialog({
   onConfirm,
   onCancel,
   requiereMotivo = true,
+  textoConfirmar = "Sí, confirmar",
+  textoCancelar = "Cancelar",
+  children,
 }) {
   const [motivo, setMotivo] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -42,6 +45,7 @@ export default function ConfirmDialog({
         </div>
 
         <div className="modal__body">
+          {children}
           {requiereMotivo && (
             <div className="form-group">
               <label className="form-label">
@@ -69,14 +73,14 @@ export default function ConfirmDialog({
             onClick={onCancel}
             disabled={submitting}
           >
-            Cancelar
+            {textoCancelar}
           </button>
           <button
             className="btn btn--danger"
             onClick={handleConfirm}
             disabled={!motivoValido || submitting}
           >
-            {submitting ? "Procesando..." : "Sí, confirmar"}
+            {submitting ? "Procesando..." : textoConfirmar}
           </button>
         </div>
       </div>

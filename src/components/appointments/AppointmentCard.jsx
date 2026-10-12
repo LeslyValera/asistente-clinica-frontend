@@ -6,12 +6,14 @@ import {
   Stethoscope,
   Sun,
   Moon,
+  Clock,
+  UserRound,
   UserPlus,
   Edit3,
   Trash2,
 } from "lucide-react";
 
-export default function CardCita({
+export default function AppointmentCard({
   cita,
   orden,
   onAsignarClick,
@@ -22,6 +24,10 @@ export default function CardCita({
     `${cita.nombres || ""} ${cita.apellidos || ""}`.trim() || "Sin nombre";
   const pref = (cita.preferencia_horaria || "").toLowerCase();
   const esManana = pref.includes("ma");
+  const esIndistinto = pref.startsWith("indist");
+  const IconoTurno = esIndistinto ? Clock : esManana ? Sun : Moon;
+  const claseTurno = esIndistinto ? "" : esManana ? "pref-chip--manana" : "pref-chip--tarde";
+  const textoTurno = esIndistinto ? "Me da igual" : cita.preferencia_horaria || "—";
   const esSoat = cita.tipo_paciente === "Seguro SOAT";
 
   return (
@@ -59,16 +65,20 @@ export default function CardCita({
           </div>
           <div className="detail-item">
             <span className="detail-label">
-              {esManana ? <Sun size={14} /> : <Moon size={14} />} Preferencia
+              <IconoTurno size={14} /> Preferencia
             </span>
             <span className="detail-value">
-              <span
-                className={`pref-chip ${esManana ? "pref-chip--manana" : "pref-chip--tarde"}`}
-              >
-                {cita.preferencia_horaria || "—"}
-              </span>
+              <span className={`pref-chip ${claseTurno}`}>{textoTurno}</span>
             </span>
           </div>
+          {cita.medico_preferido_nombre && (
+            <div className="detail-item">
+              <span className="detail-label">
+                <UserRound size={14} /> Médico que prefiere
+              </span>
+              <span className="detail-value">{cita.medico_preferido_nombre}</span>
+            </div>
+          )}
         </div>
       </div>
       <div className="cita-card__footer">

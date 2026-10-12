@@ -13,12 +13,14 @@ import {
   Building2,
   Hash,
 } from "lucide-react";
-import { API } from "../js/api";
+import { doctorsApi } from "../../services/doctors.api";
+import { localDateTimeInputValue } from "../../utils/dates";
 
-export default function ModalAsignar({ cita, onClose, onConfirm }) {
+export default function AssignDoctorModal({ cita, onClose, onConfirm }) {
   const [medicos, setMedicos] = useState([]);
   const [loadingMedicos, setLoadingMedicos] = useState(true);
-  const [selectedMedico, setSelectedMedico] = useState("");
+  const preferido = cita.id_medico_preferido ? String(cita.id_medico_preferido) : "";
+  const [selectedMedico, setSelectedMedico] = useState(preferido);
   const [medicoManual, setMedicoManual] = useState("");
   const [fechaHora, setFechaHora] = useState("");
   const [observaciones, setObservaciones] = useState("");
@@ -31,16 +33,13 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
   const esSeguro =
     cita.tipo_paciente === "Seguro SOAT";
 
-  const [ahoraISO] = useState(() =>
-    new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
-      .toISOString()
-      .slice(0, 16),
-  );
+  const [ahoraISO] = useState(localDateTimeInputValue);
 
   useEffect(() => {
-    API.getMedicos(cita.nombre_especialidad)
+    doctorsApi.getMedicos(cita.nombre_especialidad)
       .then((data) => {
         setMedicos(data);
+        setSelectedMedico((actual) => (data.some((m) => String(m.id) === actual) ? actual : ""));
         setLoadingMedicos(false);
       })
       .catch(() => setLoadingMedicos(false));
@@ -206,6 +205,7 @@ export default function ModalAsignar({ cita, onClose, onConfirm }) {
                 {medicos.map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.nombre_completo}
+                    {String(m.id) === preferido ? " (lo eligió el paciente)" : ""}
                   </option>
                 ))}
               </select>

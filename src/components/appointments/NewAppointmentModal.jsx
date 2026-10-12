@@ -18,7 +18,8 @@ import {
   AlertCircle,
   Globe,
 } from "lucide-react";
-import { API } from "../js/api";
+import { appointmentsApi } from "../../services/appointments.api";
+import { specialtiesApi } from "../../services/specialties.api";
 
 const TIPOS_DOC = [
   {
@@ -41,7 +42,7 @@ const TIPOS_DOC = [
   },
 ];
 
-export default function ModalNuevaCita({ onClose, onSuccess }) {
+export default function NewAppointmentModal({ onClose, onSuccess }) {
   const [tipoDoc, setTipoDoc] = useState("DNI");
   const [documento, setDocumento] = useState("");
   const [buscando, setBuscando] = useState(false);
@@ -70,11 +71,11 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
   const requiereDatosManuales = paciente?.requiereDatosManuales || false;
 
   useEffect(() => {
-    API.getEspecialidades()
+    specialtiesApi.getEspecialidades()
       .then(setEspecialidades)
       .catch((err) => {
         console.error(
-          "[ModalNuevaCita] Error cargando especialidades:",
+          "[NewAppointmentModal] Error cargando especialidades:",
           err.message,
         );
         setErrorEsp("No se pudieron cargar las especialidades.");
@@ -102,7 +103,7 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
     setDniError("");
     setBuscando(true);
     try {
-      const result = await API.validarPaciente(docLimpio, tipoDoc);
+      const result = await appointmentsApi.validarPaciente(docLimpio, tipoDoc);
       if (result.existe) {
         setPaciente(result);
         if (result.requiereDatosManuales) {
@@ -205,7 +206,7 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
         dni_apoderado: esMenor ? dniApoderado.trim() : null,
       };
 
-      const result = await API.registrarCitaManual(payload);
+      const result = await appointmentsApi.registrarCitaManual(payload);
       onSuccess(result);
     } catch (err) {
       alert(err.message || "Error al registrar la cita.");
@@ -236,7 +237,6 @@ export default function ModalNuevaCita({ onClose, onSuccess }) {
         </div>
 
         <div className="modal__body">
-          {/* Tipo de documento */}
           <div className="form-group">
             <label className="form-label">
               <Globe size={14} /> Tipo de Documento

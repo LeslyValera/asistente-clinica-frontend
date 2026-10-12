@@ -11,9 +11,10 @@ import {
   MessageSquare,
   CheckCircle2,
 } from "lucide-react";
-import { API } from "../js/api";
+import { doctorsApi } from "../../services/doctors.api";
+import { localDateTimeInputValue } from "../../utils/dates";
 
-export default function ModalEditarCita({ cita, onClose, onConfirm }) {
+export default function EditAppointmentModal({ cita, onClose, onConfirm }) {
   const [medicos, setMedicos] = useState([]);
   const [loadingMedicos, setLoadingMedicos] = useState(true);
   const [selectedMedico, setSelectedMedico] = useState(
@@ -30,14 +31,10 @@ export default function ModalEditarCita({ cita, onClose, onConfirm }) {
   const [observaciones, setObservaciones] = useState(cita.observaciones || "");
   const [submitting, setSubmitting] = useState(false);
 
-  const [ahoraISO] = useState(() =>
-    new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
-      .toISOString()
-      .slice(0, 16),
-  );
+  const [ahoraISO] = useState(localDateTimeInputValue);
 
   useEffect(() => {
-    API.getMedicos(cita.nombre_especialidad)
+    doctorsApi.getMedicos(cita.nombre_especialidad)
       .then((data) => {
         setMedicos(data);
         setLoadingMedicos(false);

@@ -10,10 +10,11 @@ import {
   Calendar,
   CheckCircle2,
 } from "lucide-react";
+import { todayInLima } from "../../utils/dates";
 
-export default function ModalSeguro({ cita, onClose, onConfirm }) {
+export default function InsuranceLetterModal({ cita, onClose, onConfirm }) {
   const [authNum, setAuthNum] = useState("");
-  const [fecha, setFecha] = useState(new Date().toISOString().split("T")[0]);
+  const [fecha, setFecha] = useState(todayInLima);
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async () => {
