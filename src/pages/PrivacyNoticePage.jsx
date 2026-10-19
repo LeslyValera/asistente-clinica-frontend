@@ -132,8 +132,6 @@ export default function PrivacyNoticePage() {
         <div>
           <h2 className="section-title">Aviso de privacidad</h2>
           <p className="section-subtitle">
-            Texto que el bot muestra antes de atender a un paciente por WhatsApp y política completa
-            publicada en {datos.url_publica}
           </p>
         </div>
       </div>
